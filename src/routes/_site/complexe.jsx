@@ -39,8 +39,8 @@ function ComplexePage() {
             eyebrow: t("La villa", "The villa"),
             title: t("Deux chambres, un bassin privé", "Two bedrooms, a private pool"),
             text: t(
-              "Le plan, les matériaux et le prix tout compris de la phase 3.",
-              "The plan, the materials and the all-inclusive price of phase 3."
+              "Le plan, les matériaux et le prix et les inclusions de la phase 3.",
+              "The plan, the materials and the price and inclusions for Phase 3."
             ),
             cta: t("Voir la villa", "See the villa"),
             to: "/villas",

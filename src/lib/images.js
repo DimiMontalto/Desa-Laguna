@@ -31,6 +31,7 @@ export const CONTACT = {
   email: "lelotfbali@gmail.com",
   phoneDisplay: "+62 888-7062-0263",
   whatsapp: "https://wa.me/6288870620263",
+  investorDossierUrl: (message) => `https://wa.me/6288870620263?text=${encodeURIComponent(message)}`,
   whatsappCall:
     "https://wa.me/6288870620263?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20appel%20au%20sujet%20des%20villas%20Desa%20Laguna.",
   location: "Nusa Lembongan, Bali, Indonésie",

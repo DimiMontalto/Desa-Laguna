@@ -98,8 +98,8 @@ function FaqPage() {
             eyebrow: t("La villa", "The villa"),
             title: t("Drift, Pearl, Azure, Breeze, Wave", "Drift, Pearl, Azure, Breeze, Wave"),
             text: t(
-              "Le plan de la phase 3, le prix tout compris et la livraison en 18 mois.",
-              "The phase 3 plan, the all-inclusive price and 18-month delivery."
+              "Le plan de la phase 3, le détail du prix et la livraison en 18 mois.",
+              "The phase 3 plan, the price breakdown and 18-month delivery."
             ),
             cta: t("Voir la villa", "See the villa"),
             to: "/villas",

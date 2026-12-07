@@ -12,11 +12,11 @@ import { useLang } from "@/lib/i18n";
 export const Route = createFileRoute("/_site/")({
   head: () => ({
     meta: [
-      { title: "Desa Laguna — Un complexe tropical de luxe, Mushroom Bay" },
+      { title: "Desa Laguna — Investir dans une villa à Mushroom Bay" },
       {
         name: "description",
         content:
-          "Desa Laguna, complexe tropical de luxe de quinze villas à une minute à pied de Mushroom Bay par un chemin privé, Nusa Lembongan : bassin privé, padel, jardins tropicaux et accès réservé aux résidents. Phase 3 : 5 villas, prix fixe USD 297 000, livraison 18 mois.",
+          "Desa Laguna, complexe tropical de luxe de quinze villas à une minute à pied de Mushroom Bay par un chemin privé, Nusa Lembongan : bassin privé, padel, jardins tropicaux et accès réservé aux résidents. Phase 3, 297 000 USD hors mobilier et frais d’acquisition, construction prévue en 18 mois.",
       },
       { property: "og:title", content: "Desa Laguna — Mushroom Bay, Nusa Lembongan" },
       {
@@ -49,8 +49,8 @@ function MushroomBayPage() {
             eyebrow: t("La villa · Phase 3", "The villa · Phase 3"),
             title: t("Drift, Pearl, Azure, Breeze, Wave", "Drift, Pearl, Azure, Breeze, Wave"),
             text: t(
-              "Deux chambres, bassin privé, USD 297 000 tout compris, livraison en 18 mois.",
-              "Two bedrooms, private pool, USD 297,000 all inclusive, delivered in 18 months."
+              "Deux chambres, bassin privé, 297 000 USD hors mobilier et frais d’acquisition, livraison en 18 mois.",
+              "Two bedrooms, private pool, USD 297,000 excluding furnishing and acquisition costs, delivered in 18 months."
             ),
             cta: t("Voir la villa", "See the villa"),
             to: "/villas",

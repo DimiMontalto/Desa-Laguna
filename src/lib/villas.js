@@ -22,6 +22,7 @@ export const PHASE3_VILLAS = [
 ];
 
 export const PHASE3_COUNT = PHASE3_VILLAS.length;
+export const PHASE3_AVAILABLE_COUNT = PHASE3_VILLAS.filter((villa) => villa.status === "available").length;
 export const PHASE3_OPTION_COUNT = PHASE3_VILLAS.filter((villa) => villa.status === "option").length;
 
 export const VILLA_POSITIONS = {

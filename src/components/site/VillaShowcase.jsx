@@ -109,8 +109,8 @@ export default function VillaShowcase() {
               </div>
               <p className="max-w-[240px] text-[12.5px] leading-[1.6] text-muted-foreground">
                 {t(
-                  "Tout compris : construction, bail foncier, architecte et contribution aux espaces communs.",
-                  "All inclusive: construction, land lease, architect and contribution to shared facilities."
+                  "Le prix inclut la construction, le bail foncier, les honoraires d’architecte et la contribution aux espaces communs. Mobilier et frais d’acquisition en supplément.",
+                  "Price includes construction, the land lease, architect fees and a contribution to shared facilities. Furnishing and acquisition costs are extra."
                 )}
               </p>
             </div>

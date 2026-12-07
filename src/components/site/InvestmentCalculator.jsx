@@ -127,8 +127,8 @@ export default function InvestmentCalculator() {
 
             <p className="mt-4 text-[11.5px] leading-[1.6] text-muted-foreground">
               {t(
-                "Investissement de référence : USD 297 000 tout compris, hors frais d'acquisition. Modèle illustratif, aucun rendement garanti.",
-                "Reference investment: USD 297,000 all inclusive, excluding acquisition fees. Illustrative model, no return guaranteed."
+                "Investissement de référence : 297 000 USD hors mobilier et frais d’acquisition. Modèle illustratif, aucun rendement garanti.",
+                "Reference investment: USD 297,000 excluding furnishing and acquisition costs. Illustrative model, no return guaranteed."
               )}
             </p>
           </div>

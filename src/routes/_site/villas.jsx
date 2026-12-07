@@ -27,13 +27,13 @@ export const Route = createFileRoute("/_site/villas")({
       {
         name: "description",
         content:
-          "Cinq villas neuves, listées et disponibles pour la phase 3 de Desa Laguna, Mushroom Bay, Nusa Lembongan. Villas 2 chambres avec bassin privé, prix fixe USD 297 000 tout compris, livraison en 18 mois, leasehold 2067, accès à un espace communautaire privé. Réservez une visite privée.",
+          "Découvrez les villas de la phase 3 de Desa Laguna à Mushroom Bay, Nusa Lembongan. Deux chambres et bassin privé. Prix de 297 000 USD hors mobilier et frais d’acquisition. Consultez le plan et les disponibilités.",
       },
       { property: "og:title", content: "Desa Laguna — Cinq villas neuves, phase 3" },
       {
         property: "og:description",
         content:
-          "La nouvelle collection de Desa Laguna : 5 villas listées pour la phase 3, 2 chambres avec piscine privée à 1 minute à pied de la plage par un chemin privé. Prix fixe USD 297 000, livraison 18 mois, accès à un espace communautaire privé.",
+          "La nouvelle collection de Desa Laguna : 5 villas listées pour la phase 3, 2 chambres avec piscine privée à 1 minute à pied de la plage par un chemin privé. Prix de 297 000 USD hors mobilier et frais d’acquisition. Construction prévue en 18 mois.",
       },
       { property: "og:type", content: "website" },
     ],

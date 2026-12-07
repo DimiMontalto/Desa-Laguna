@@ -31,7 +31,7 @@ export default function BookingAside() {
 
         <div className="mt-7 space-y-2 border-t border-background/20 pt-5 text-[12px] text-background/60">
           <p>
-            {t("Prix fixe : USD 297 000 tout compris.", "Fixed price: USD 297,000 all inclusive.")}
+            {t("Prix fixe : 297 000 USD hors mobilier et frais d’acquisition.", "Fixed price: USD 297,000 excluding furnishing and acquisition costs.")}
           </p>
           <p>{t("Réponse sous 24 h, en français ou en anglais.", "Reply within 24 hours, in French or English.")}</p>
           <p>

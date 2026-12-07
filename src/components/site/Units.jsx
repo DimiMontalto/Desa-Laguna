@@ -58,11 +58,11 @@ export default function Units() {
 
         <p className="mt-8 max-w-3xl text-[11.5px] leading-[1.7] text-muted-foreground">
           <span className="font-heading text-[13px] italic text-foreground">
-            {t("Un prix, tout compris.", "One price, all included.")}
+            {t("Prix et inclusions", "Price and inclusions")}
           </span>{" "}
           {t(
-            "Prix fixe USD 297 000 tout compris : construction, bail foncier jusqu'en août 2067, architecte et contribution aux espaces communs. Frais de notaire et d'acquisition non inclus. L'attribution d'une villa se fait à la signature du contrat de réservation.",
-            "Fixed price USD 297,000 all inclusive: construction, land lease through August 2067, architect and contribution to shared facilities. Notary and acquisition fees not included. A villa is allocated on signature of the reservation agreement."
+            "Le prix de 297 000 USD comprend la construction, le bail foncier, les honoraires d’architecte et la contribution aux espaces communs. Le mobilier et les frais d’acquisition, dont les frais de notaire, sont en supplément. Avec le pack mobilier indicatif de 20 000 USD, le total s’élève à 317 000 USD avant frais d’acquisition.",
+            "The USD 297,000 price includes construction, the land lease, architect fees and a contribution to shared facilities. Furnishing and acquisition costs, including notary fees, are extra. With the indicative USD 20,000 furniture package, the total is USD 317,000 before acquisition costs."
           )}
         </p>
       </div>

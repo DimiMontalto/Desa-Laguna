@@ -4,24 +4,29 @@ import { MessageCircle } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { CONTACT, IMG } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
-import { PHASE3_COUNT, PHASE3_OPTION_COUNT } from "@/lib/villas";
+import { PHASE3_AVAILABLE_COUNT, PHASE3_COUNT, PHASE3_OPTION_COUNT } from "@/lib/villas";
 
 export default function BayHero() {
   const { lang, t } = useLang();
   const reduce = useReducedMotion();
   const isEn = lang === "en";
+  const dossierUrl = CONTACT.investorDossierUrl(t(
+    "Bonjour, je souhaite recevoir le dossier investisseur de la phase 3 de Desa Laguna.",
+    "Hello, I would like to receive the investor pack for Desa Laguna Phase 3."
+  ));
 
   const stats = [
     {
-      label: t("Phase 3 · prix de lancement", "Phase 3 · launch price"),
-      value: t("297 000 $", "$297,000"),
+      label: t("Prix d’acquisition", "Purchase price"),
+      value: t("297 000 USD", "USD 297,000"),
+      sub: t("Hors mobilier et frais d’acquisition", "Excludes furnishing and acquisition costs"),
     },
     {
-      label: t("Phase 3 · villas exclusives", "Phase 3 · exclusive villas"),
-      value: t(`${PHASE3_COUNT} villas`, `${PHASE3_COUNT} villas`),
+      label: t("Villas disponibles · phase 3", "Available villas · Phase 3"),
+      value: String(PHASE3_AVAILABLE_COUNT),
       sub: t(
-        `dont ${PHASE3_OPTION_COUNT} déjà sous option`,
-        `${PHASE3_OPTION_COUNT} already under option`
+        `${PHASE3_OPTION_COUNT} sous option sur ${PHASE3_COUNT} villas`,
+        `${PHASE3_OPTION_COUNT} of ${PHASE3_COUNT} villas under option`
       ),
     },
     {
@@ -72,38 +77,37 @@ export default function BayHero() {
           <h1 className="bay-display mt-6 text-[clamp(2.5rem,6.2vw,5.2rem)] text-bay-sand">
             {isEn ? (
               <>
-                Your villa, one minute on foot from <em className="italic">Mushroom Bay</em>.
+                Invest in a villa at <em className="italic">Mushroom Bay</em>.
               </>
             ) : (
               <>
-                Votre villa, à une minute à pied de <em className="italic">Mushroom Bay</em>.
+                Investir dans une villa à <em className="italic">Mushroom Bay</em>.
               </>
             )}
           </h1>
 
           <p className="bay-lead mt-6 max-w-[40rem] text-bay-sand/85">
             {t(
-              "Quinze villas seulement, en trois phases. Cinq restent à acquérir : deux chambres, bassin privé, jardins tropicaux et accès réservé aux résidents. Prix fixe USD 297 000, livraison en 18 mois, réservation confirmée par un premier acompte de 10 %.",
-              "Fifteen villas only, in three phases. Five remain: two bedrooms, private pool, tropical gardens and resident-only access. Fixed price USD 297,000, delivered in 18 months, reservation confirmed by a first 10% deposit."
+              "Villas de deux chambres avec bassin privé, à une minute à pied de la plage. Bail prévu jusqu’en août 2067, à confirmer dans l’acte définitif.",
+              "Two-bedroom villas with private pools, a one-minute walk from the beach. Leasehold through August 2067, subject to confirmation in the final agreement."
             )}
           </p>
 
           <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <Link to="/reserver" search={{ type: "visite" }} className="bay-btn bay-btn--coral">
-              {t("Réserver une visite privée", "Book a private viewing")}
-            </Link>
-            <Link to="/villas" hash="parcelles" className="bay-btn bay-btn--ghost">
-              {t(`Voir les ${PHASE3_COUNT} villas`, `See the ${PHASE3_COUNT} villas`)}
-            </Link>
-            <a
-              href={CONTACT.whatsappCall}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 self-start border-b border-bay-sand/40 pb-1 text-[11px] uppercase tracking-[0.16em] text-bay-sand/85 transition-colors hover:border-bay-sand hover:text-bay-sand sm:ml-2"
-            >
-              <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.6} />
-              {t("Réserver un appel", "Book a call")}
+            <a href={dossierUrl} target="_blank" rel="noreferrer" className="bay-btn bay-btn--coral">
+              <MessageCircle aria-hidden="true" className="h-4 w-4" strokeWidth={1.6} />
+              {t("Demander le dossier investisseur", "Request the investor pack")}
             </a>
+            <a href={CONTACT.whatsappCall} target="_blank" rel="noreferrer" className="bay-btn bay-btn--ghost">
+              {t("Planifier un appel privé", "Schedule a private call")}
+            </a>
+            <Link
+              to="/villas"
+              hash="parcelles"
+              className="self-center text-sm text-bay-sand underline underline-offset-4"
+            >
+              {t("Voir les villas", "View the villas")}
+            </Link>
           </div>
         </div>
 

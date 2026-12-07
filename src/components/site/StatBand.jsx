@@ -16,7 +16,7 @@ export default function StatBand() {
     {
       value: t("297 000 $", "$297,000"),
       label: t("prix fixe", "fixed price"),
-      note: t("tout compris", "all inclusive"),
+      note: t("Hors mobilier et frais d’acquisition", "Excludes furnishing and acquisition costs"),
     },
     { value: "18", label: t("mois de construction", "months to build"), note: t("clé en main", "turnkey") },
     {

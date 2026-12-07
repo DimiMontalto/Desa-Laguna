@@ -98,7 +98,7 @@ export default function VillaDetailDialog({ villa, positionLabel, open, onOpenCh
                 </p>
               </div>
               <p className="text-right text-[11px] leading-[1.5] text-muted-foreground">
-                {t("tout compris · livraison 18 mois", "all inclusive · 18-month delivery")}
+                {t("Hors mobilier et frais d’acquisition", "Excludes furnishing and acquisition costs")}
               </p>
             </div>
 
