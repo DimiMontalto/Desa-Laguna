@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       { name: "description", content: "Découvrez les villas de Desa Laguna à Mushroom Bay, Nusa Lembongan." },
     ],
     links: [
-      { rel: "icon", href: "/images/logo.png" },
+      { rel: "icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
