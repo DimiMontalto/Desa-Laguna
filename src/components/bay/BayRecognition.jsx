@@ -71,11 +71,11 @@ export default function BayRecognition() {
 
   const photos = [
     {
-      src: "https://media.base44.com/images/public/6b111fdd572032ac4ff74f0e/43fb60fdd2f70443d5e5f0b89a716c35_generated_image.png",
+      src: "/images/43fb60fdd2f70443d5e5f0b89a716c35_generated_image.jpg",
       alt: t("Vue aérienne de la baie en croissant de Mushroom Bay", "Aerial view of the crescent of Mushroom Bay"),
     },
     {
-      src: "https://media.base44.com/images/public/6b111fdd572032ac4ff74f0e/e76efec22639a6b134f7689685d81931_generated_image.png",
+      src: "/images/e76efec22639a6b134f7689685d81931_generated_image.jpg",
       alt: t("Le sable blanc et les bateaux de Mushroom Bay", "The white sand and boats of Mushroom Bay"),
     },
     {

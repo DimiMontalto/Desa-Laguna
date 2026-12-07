@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { isBookingAdmin, listBookings, saveBooking, updateBooking } from "./bookings.server";
 
 const bookingInput = z.object({
   type: z.enum(["sejour", "visite"]),
@@ -18,12 +19,17 @@ const bookingInput = z.object({
 
 export const createBooking = createServerFn({ method: "POST" })
   .validator((data) => bookingInput.parse(data))
-  .handler(async ({ data, context }) => {
-    const reference = `DL-${crypto.randomUUID().replace(/-/g, "").slice(0, 6).toUpperCase()}`;
-    const record = await context.getBase44().entities.Booking.create({
-      ...data,
-      reference,
-      status: "nouveau",
-    });
-    return { reference: record.reference || reference };
-  });
+  .handler(({ data }) => saveBooking(data));
+
+export const getBookingAdmin = createServerFn({ method: "GET" })
+  .handler(() => isBookingAdmin());
+
+export const getBookings = createServerFn({ method: "GET" })
+  .handler(() => listBookings());
+
+export const changeBookingStatus = createServerFn({ method: "POST" })
+  .validator((data) => z.object({
+    id: z.string().uuid(),
+    status: z.enum(["nouveau", "confirme", "annule"]),
+  }).parse(data))
+  .handler(({ data }) => updateBooking(data));

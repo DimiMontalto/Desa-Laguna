@@ -1,30 +1,30 @@
 export const IMG = {
-  logo: "https://base44.app/api/apps/6b111fdd572032ac4ff74f0e/files/mp/public/6b111fdd572032ac4ff74f0e/bb47154efd6cb5cccf720a81c380b1e0_desa-laguna-logo.png",
-  hero: "https://media.base44.com/images/public/6b111fdd572032ac4ff74f0e/88d216efd6f4d2ed47ab7b57c34e4327_generated_4d6d0fa2.png",
+  logo: "/images/bb47154efd6cb5cccf720a81c380b1e0_desa-laguna-logo.png",
+  hero: "/images/88d216efd6f4d2ed47ab7b57c34e4327_generated_4d6d0fa2.webp",
   exterior:
-    "https://media.base44.com/images/public/6b111fdd572032ac4ff74f0e/89c92b177d0d4b7844aaa3b63d9deece_generated_27dd7d35.png",
+    "/images/89c92b177d0d4b7844aaa3b63d9deece_generated_27dd7d35.webp",
   living:
-    "https://media.base44.com/images/public/6b111fdd572032ac4ff74f0e/4cd30fc19b40aec8bd971d1d9f5c6d8a_generated_aff9daf5.png",
+    "/images/4cd30fc19b40aec8bd971d1d9f5c6d8a_generated_aff9daf5.webp",
   bedroom:
-    "https://media.base44.com/images/public/6b111fdd572032ac4ff74f0e/bc5522607b3249fbcdc8779142f25dad_generated_8a698c3b.png",
+    "/images/bc5522607b3249fbcdc8779142f25dad_generated_8a698c3b.webp",
   lounge:
-    "https://media.base44.com/images/public/6b111fdd572032ac4ff74f0e/1c60c75d74da3fb5207c035e7270e141_generated_75bc99b9.png",
-  bay: "https://media.base44.com/images/public/6b111fdd572032ac4ff74f0e/7a99e162c9845a41e460de0e641e8a18_generated_ed712820.png",
-  pool: "https://media.base44.com/images/public/6b111fdd572032ac4ff74f0e/183d1a82bf4888301fe38445d0e3b749_generated_3690495c.png",
+    "/images/1c60c75d74da3fb5207c035e7270e141_generated_75bc99b9.webp",
+  bay: "/images/7a99e162c9845a41e460de0e641e8a18_generated_ed712820.webp",
+  pool: "/images/183d1a82bf4888301fe38445d0e3b749_generated_3690495c.webp",
   masterplan:
-    "https://base44.app/api/apps/6b111fdd572032ac4ff74f0e/files/mp/public/6b111fdd572032ac4ff74f0e/86b8b75e415c8e8eca0fa60beec0e1da_plan-directeur-desa-laguna.png",
+    "/images/86b8b75e415c8e8eca0fa60beec0e1da_plan-directeur-desa-laguna.webp",
   phase3Plan:
-    "https://base44.app/api/apps/6b111fdd572032ac4ff74f0e/files/mp/public/6b111fdd572032ac4ff74f0e/22b62c31c9f5d3127ac4ce25b71ac4c2_plan-phase-3-desa-laguna.png",
+    "/images/22b62c31c9f5d3127ac4ce25b71ac4c2_plan-phase-3-desa-laguna.webp",
   planGround:
-    "https://base44.app/api/apps/6b111fdd572032ac4ff74f0e/files/mp/public/6b111fdd572032ac4ff74f0e/9c8df68f5eba9bbd9ce0ba1d889a7309_plan-villa-rez-de-chaussee.png",
+    "/images/9c8df68f5eba9bbd9ce0ba1d889a7309_plan-villa-rez-de-chaussee.png",
   planUpper:
-    "https://base44.app/api/apps/6b111fdd572032ac4ff74f0e/files/mp/public/6b111fdd572032ac4ff74f0e/ce37e9e524be9310c0efe08210a0e0a9_plan-villa-etage.png",
+    "/images/ce37e9e524be9310c0efe08210a0e0a9_plan-villa-etage.png",
   bayView:
-    "https://media.base44.com/images/public/6b111fdd572032ac4ff74f0e/a5cb9cec7906dd9c7d0c804668b73d9c_generated_image.png",
+    "/images/a5cb9cec7906dd9c7d0c804668b73d9c_generated_image.jpg",
   complexAerial:
-    "https://media.base44.com/images/public/6b111fdd572032ac4ff74f0e/b5bebf00c6329a753e85831954955e17_generated_image.png",
+    "/images/b5bebf00c6329a753e85831954955e17_generated_image.jpg",
   materials:
-    "https://media.base44.com/images/public/6b111fdd572032ac4ff74f0e/d95b69816cbc6579dbd3f676a3ae2ba9_generated_d43361b7.png",
+    "/images/d95b69816cbc6579dbd3f676a3ae2ba9_generated_d43361b7.webp",
 };
 
 export const CONTACT = {

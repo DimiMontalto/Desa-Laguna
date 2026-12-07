@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Loader2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
-import { useAuth } from "@/lib/AuthContext";
+import { changeBookingStatus, getBookingAdmin, getBookings } from "@/lib/server-fns";
 import BookingRow from "@/components/admin/BookingRow";
 
 export const Route = createFileRoute("/_authed/admin")({
@@ -18,8 +17,9 @@ const filters = [
 ];
 
 function AdminPage() {
-  const { user, isLoadingAuth, logout } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [isLoadingAuth, setIsLoadingAuth] = useState(true);
+  const [error, setError] = useState("");
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("all");
@@ -27,9 +27,19 @@ function AdminPage() {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const page = await base44.entities.Booking.list({ sort: "-created_date", limit: 200 });
-    setItems(page.items ?? []);
-    setLoading(false);
+    try {
+      setItems(await getBookings());
+    } catch {
+      setError("Impossible de charger les demandes.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    getBookingAdmin().then(setIsAdmin).catch(() => {
+      setError("Impossible de vérifier votre accès.");
+    }).finally(() => setIsLoadingAuth(false));
   }, []);
 
   useEffect(() => {
@@ -38,9 +48,15 @@ function AdminPage() {
 
   async function handleStatus(id, status) {
     setUpdatingId(id);
-    await base44.entities.Booking.update(id, { status });
-    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, status } : item)));
-    setUpdatingId(null);
+    setError("");
+    try {
+      await changeBookingStatus({ data: { id, status } });
+      setItems((prev) => prev.map((item) => (item.id === id ? { ...item, status } : item)));
+    } catch {
+      setError("Impossible de modifier cette demande.");
+    } finally {
+      setUpdatingId(null);
+    }
   }
 
   const counts = useMemo(
@@ -70,20 +86,20 @@ function AdminPage() {
               <ArrowLeft className="h-3.5 w-3.5" />
               Retour au site
             </Link>
-            {user && (
-              <button
-                type="button"
-                onClick={() => logout()}
+            {isAdmin && (
+              <a
+                href="/signout-with-chatgpt?return_to=%2F"
                 className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground"
               >
                 Déconnexion
-              </button>
+              </a>
             )}
           </div>
         </div>
       </header>
 
       <main className="container-x py-12">
+        {error && <p role="alert" className="mb-4 text-destructive">{error}</p>}
         {isLoadingAuth ? (
           <div className="flex items-center gap-3 text-[13px] text-muted-foreground">
             <Loader2 className="h-4 w-4 animate-spin" /> Chargement…
@@ -93,12 +109,11 @@ function AdminPage() {
             <p className="eyebrow">Accès restreint</p>
             <h1 className="h3 mt-3">Cet espace est réservé à l'équipe Desa Laguna.</h1>
             <p className="mt-4 text-[14px] leading-[1.7] text-muted-foreground">
-              Votre compte est bien connecté, mais il n'a pas les droits d'administration. Demandez à
-              un administrateur de vous donner l'accès.
+              Connectez-vous avec le compte autorisé à gérer les réservations.
             </p>
-            <Link to="/" className="mt-6 inline-flex h-10 items-center rounded-[3px] border border-border px-5 text-[11px] uppercase tracking-[0.14em]">
-              Retour au site
-            </Link>
+            <a href="/signin-with-chatgpt?return_to=%2Fadmin" className="mt-6 inline-block underline">
+              Se connecter avec ChatGPT
+            </a>
           </div>
         ) : (
           <>
