@@ -49,7 +49,7 @@ export default function SiteHeader() {
           <BrandLogo className="h-[60px] sm:h-[80px]" />
         </Link>
 
-        <nav className="hidden items-center gap-3 min-[1440px]:flex">
+        <nav className="hidden items-center gap-3 min-[1536px]:flex">
           {links.map((link) => (
             <Link
               key={`${link.to}-${link.hash || "top"}`}
@@ -79,7 +79,7 @@ export default function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-border min-[1440px]:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-border min-[1536px]:hidden"
             aria-label={open ? t("Fermer le menu", "Close menu") : t("Ouvrir le menu", "Open menu")}
             aria-expanded={open}
           >
@@ -89,7 +89,7 @@ export default function SiteHeader() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background min-[1440px]:hidden">
+        <div className="border-t border-border bg-background min-[1536px]:hidden">
           <nav className="container-x flex max-h-[calc(100dvh-var(--site-header-height))] flex-col overflow-y-auto py-2">
             {links.map((link) => (
               <Link
