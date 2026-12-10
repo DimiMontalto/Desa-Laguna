@@ -97,7 +97,7 @@ export default function BookingSuccess({ reference, mode, values }) {
           rel="noreferrer"
           className="inline-flex h-[46px] items-center justify-center rounded-[3px] bg-primary px-6 text-[11px] font-medium uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-foreground"
         >
-          {t("Nous écrire sur WhatsApp", "Message us on WhatsApp")}
+          {t("Nous contacter", "Contact Us")}
         </a>
         <Link
           to="/"
