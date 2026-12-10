@@ -32,7 +32,7 @@ export default function ContactCta() {
                 search={{ type: "visite" }}
                 className="inline-flex h-[46px] items-center justify-center gap-2 rounded-[3px] bg-primary-foreground px-6 text-[11px] font-medium uppercase tracking-[0.16em] text-foreground transition-colors hover:bg-background"
               >
-                {t("Réserver une visite", "Book a viewing")}
+                {t("Réserver une visite", "Book a Visit")}
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
               </Link>
               <a
@@ -42,7 +42,7 @@ export default function ContactCta() {
                 className="inline-flex h-[46px] items-center justify-center gap-2 rounded-[3px] border border-background/40 px-6 text-[11px] font-medium uppercase tracking-[0.16em] text-background transition-colors hover:border-background"
               >
                 <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
-                WhatsApp
+                {t("Nous contacter", "Contact Us")}
               </a>
             </div>
           </div>
