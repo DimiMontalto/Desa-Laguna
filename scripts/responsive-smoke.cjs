@@ -3,7 +3,7 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const base = process.env.RESPONSIVE_BASE_URL || "http://127.0.0.1:4173";
 const sizes = [320, 375, 430, 768, 1024, 1440, 1920, 2560];
-const routes = ["/", "/villas", "/availability", "/complexe", "/investment", "/track-record", "/about", "/faq", "/australia", "/brochure", "/reserver", "/terms-and-conditions", "/privacy", "/cookie-policy", "/legal-notice"];
+const routes = ["/", "/villas", "/availability", "/complexe", "/investment", "/track-record", "/about", "/faq", "/australia", "/brochure", "/reserver", "/terms-and-conditions", "/privacy", "/cookie-policy", "/legal-notice", "/villa-owner", "/partners"];
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -13,7 +13,7 @@ const routes = ["/", "/villas", "/availability", "/complexe", "/investment", "/t
     for (const lang of ["en", "fr"]) {
       for (const route of routes) {
         const url = new URL(route, base);
-        if (lang === "fr") url.searchParams.set("lang", "fr");
+        url.searchParams.set("lang", lang);
         const response = await page.goto(url.href, { waitUntil: "domcontentloaded", timeout: 45000 });
         if (!response || !response.ok()) {
           failures.push(lang + " " + route + ": HTTP " + response?.status());
