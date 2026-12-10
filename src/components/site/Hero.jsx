@@ -110,7 +110,7 @@ export default function Hero() {
                 search={{ type: "visite" }}
                 className="group inline-flex h-[60px] items-center justify-center gap-5 bg-primary px-9 text-[12.5px] font-medium uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-primary/90 md:h-16 md:justify-start"
               >
-                <span>{t("Réserver une visite privée", "Book a private viewing")}</span>
+                <span>{t("Réserver une visite", "Book a Visit")}</span>
                 <span className="w-[17px] shrink-0 transition-transform duration-300 group-hover:translate-x-1.5">
                   <ArrowIcon />
                 </span>
