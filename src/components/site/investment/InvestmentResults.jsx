@@ -14,9 +14,10 @@ export default function InvestmentResults({ model, inputs, isEn, t, currencyView
       note: t("Flux mensuels depuis le premier versement", "Monthly cash flow from the first payment"),
     },
     {
-      label: t("Rendement cumulé", "Cumulative return"),
-      value: model.totalReturn === null ? "—" : pct(model.totalReturn, isEn, 0),
-      note: t("Solde final rapporté au capital investi, hors revente", "Closing balance relative to capital invested, excluding resale"),
+      label: t("Multiple net cumulé", "Cumulative net multiple"),
+      value: model.totalReturn === null ? "—" : `${(model.totalReturn / 100).toLocaleString(isEn ? "en-US" : "fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}×`,
+      amount: model.totalReturn === null ? null : currencyView.format(model.totalReturn * model.invested / 100),
+      note: t("Gain net rapporté au capital investi, hors revente", "Net gain relative to invested capital, excluding resale"),
     },
   ];
 
@@ -53,7 +54,12 @@ export default function InvestmentResults({ model, inputs, isEn, t, currencyView
               <dd className="num order-1 text-[clamp(1.5rem,2.6vw,2.2rem)] leading-none text-secondary">
                 {tile.value}
               </dd>
-              <dd className="order-3 mt-1 text-[11px] leading-normal text-primary-foreground/75">{tile.note}</dd>
+              {tile.amount != null && (
+                <dd className="num order-3 mt-2 text-[clamp(1rem,1.6vw,1.35rem)] leading-tight text-secondary">
+                  {tile.amount}
+                </dd>
+              )}
+              <dd className="order-4 mt-1 text-[11px] leading-normal text-primary-foreground/75">{tile.note}</dd>
             </div>
           ))}
         </dl>
