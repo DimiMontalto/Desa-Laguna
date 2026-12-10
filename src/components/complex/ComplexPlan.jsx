@@ -39,8 +39,8 @@ export default function ComplexPlan() {
           )}
         />
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] lg:items-stretch">
-          <div className="rounded-[14px] border border-border bg-card p-3 sm:p-4">
+        <div className="mt-10 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] lg:items-stretch">
+          <div className="min-w-0 max-w-full rounded-[14px] border border-border bg-card p-3 sm:p-4">
             <div className="mb-3 flex flex-wrap gap-2">
               {filters.map((filter) => (
                 <button
