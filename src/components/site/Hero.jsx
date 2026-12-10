@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Image } from "@/components/ui/image";
 import { IMG } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
-import { PHASE3_COUNT } from "@/lib/villas";
+import { ESTATE_VILLA_COUNT, PHASE3_COUNT } from "@/lib/villas";
+import { BUILD_DURATION_MONTHS } from "@/lib/paymentSchedule";
 
 function ArrowIcon() {
   return (
@@ -33,7 +34,7 @@ export default function Hero() {
     {
       src: IMG.exterior,
       alt: t(
-        "Villa de la phase 3 à Desa Laguna et son bassin privé au crépuscule",
+        "Villa de la phase 3 à Desa Laguna et sa piscine privée au crépuscule",
         "A phase 3 villa at Desa Laguna and its private pool at dusk"
       ),
     },
@@ -50,9 +51,9 @@ export default function Hero() {
   const [cover, ...strip] = photos;
 
   const features = [
-    t("Deux chambres + bassin privé", "Two bedrooms + private pool"),
-    t("À 1 minute à pied de la plage", "1 minute on foot from the beach"),
-    t("Livré en 18 mois", "Delivered in 18 months"),
+    t("Deux chambres + piscine privée", "Two bedrooms + private pool"),
+    t("Plage accessible à pied", "Beach access on foot"),
+    t(`Environ ${BUILD_DURATION_MONTHS} mois de chantier`, `About ${BUILD_DURATION_MONTHS} months to build`),
   ];
 
   return (
@@ -65,8 +66,8 @@ export default function Hero() {
               <span className="rise h-px w-12 bg-primary/40" aria-hidden="true" />
               <p className="text-[11.5px] font-medium uppercase tracking-[0.24em] text-foreground md:text-[12px]">
                 {t(
-                  "Phase 3 · dernière phase · 5 villas sur 15",
-                  "Phase 3 · final phase · 5 of 15 villas"
+                  `Phase 3 · dernière phase · ${PHASE3_COUNT} villas sur ${ESTATE_VILLA_COUNT}`,
+                  `Phase 3 · final phase · ${PHASE3_COUNT} of ${ESTATE_VILLA_COUNT} villas`
                 )}
               </p>
             </div>
@@ -91,8 +92,8 @@ export default function Hero() {
 
             <p className="rise rise-3 mt-8 max-w-[34rem] text-[17px] leading-[1.55] text-muted-foreground md:mt-10 md:text-[20px]">
               {t(
-                "Cinq villas deux chambres, bassin privé et jardin clos, à 1 minute à pied du sable de Mushroom Bay par un chemin privé — les dernières du domaine. Livraison en 18 mois ; les dix premières villas sont déjà vendues, les premières louées à 87 % d'occupation.",
-                "Five two-bedroom villas with a private pool and walled garden, 1 minute on foot from the sand of Mushroom Bay along a private path — the last of the estate. Delivered in 18 months; the ten previous villas are already sold, the first ones let at 87% occupancy."
+                "Les dernières villas du domaine disposent de deux chambres, d’une piscine privée et d’un jardin clos. Un chemin privé permet de rejoindre la plage de Mushroom Bay à pied.",
+                "The estate’s final villas come with two bedrooms, a private pool and an enclosed garden. A private path leads to Mushroom Bay beach."
               )}
             </p>
 

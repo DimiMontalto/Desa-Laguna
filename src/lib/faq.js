@@ -1,3 +1,24 @@
+import { BUILD_DURATION_MONTHS } from "./paymentSchedule.js";
+import { computeModel, DEFAULT_INPUTS, OCCUPANCY_SCENARIOS, pct, usd } from "./roi.js";
+import {
+  COMPLIMENTARY_STAY,
+  PHASE1_INITIAL_OCCUPANCY,
+  PHASE1_RENTAL_VILLA_COUNT,
+  PHASE3_BUILD_START,
+  RENTAL_MANAGEMENT_TERMS,
+} from "./villas.js";
+
+const rentalYields = OCCUPANCY_SCENARIOS.map(({ occupancy, fr, en }) => {
+  const { net, roi } = computeModel({ ...DEFAULT_INPUTS, occupancy, years: 0 });
+  return {
+    occupancy,
+    valueFr: usd(net, false),
+    valueEn: usd(net, true),
+    labelFr: `${fr} · rendement indicatif de ${pct(roi, false)}`,
+    labelEn: `${en} · indicative yield of ${pct(roi, true)}`,
+  };
+});
+
 export const FAQ_SECTIONS = [
   {
     id: "about",
@@ -7,8 +28,8 @@ export const FAQ_SECTIONS = [
       {
         qFr: "Qu'est-ce que Desa Laguna ?",
         qEn: "What is Desa Laguna?",
-        aFr: "Desa Laguna est un domaine privé de villas résidentielles à Nusa Lembongan, en Indonésie, qui associe architecture tropicale, espaces de vie privés, équipements de loisirs partagés et gestion locative professionnelle en option.",
-        aEn: "Desa Laguna is a private residential villa development in Nusa Lembongan, Indonesia, combining tropical architecture, private living spaces, shared recreational facilities and optional professional rental management.",
+        aFr: "Desa Laguna est un domaine privé de villas près de Mushroom Bay, à Nusa Lembongan. Les villas disposent d’une piscine privée et les résidents partagent des équipements de loisirs.",
+        aEn: "Desa Laguna is a private villa estate near Mushroom Bay, Nusa Lembongan. Each villa has a private pool and residents share recreational facilities.",
       },
       {
         qFr: "Où se situe Desa Laguna ?",
@@ -123,8 +144,8 @@ export const FAQ_SECTIONS = [
       {
         qFr: "Combien coûte une villa ?",
         qEn: "How much does a villa cost?",
-        aFr: "Le prix d'acquisition d'une villa de deux chambres est actuellement de USD 297 000, hors pack mobilier optionnel.",
-        aEn: "The acquisition price for a two-bedroom villa is currently USD 297,000, excluding the optional furniture package.",
+        aFr: "Le prix d’acquisition d’une villa de deux chambres est de 297 000 USD, hors mobilier et frais d’acquisition. Avec le pack mobilier indicatif, le total est de 317 000 USD avant frais d’acquisition.",
+        aEn: "The purchase price for a two-bedroom villa is USD 297,000, excluding furnishing and acquisition costs. With the indicative furniture package, the total is USD 317,000 before acquisition costs.",
         table: {
           titleFr: "Répartition indicative du prix d'acquisition",
           titleEn: "Villa acquisition — indicative price breakdown",
@@ -208,14 +229,14 @@ export const FAQ_SECTIONS = [
       {
         qFr: "Quand la construction commence-t-elle ?",
         qEn: "When will construction begin?",
-        aFr: "Le calendrier actuel prévoit un démarrage en mars 2027, sous réserve de l'état d'avancement du projet et des conditions contractuelles.",
-        aEn: "The current construction schedule anticipates commencement in March 2027, subject to project readiness and contractual conditions.",
+        aFr: `Le calendrier actuel de la phase 3 prévoit un démarrage en ${PHASE3_BUILD_START.fr}, sous réserve de l’état d’avancement du projet et des conditions contractuelles.`,
+        aEn: `The current Phase 3 schedule anticipates commencement in ${PHASE3_BUILD_START.en}, subject to project readiness and contractual conditions.`,
       },
       {
         qFr: "Combien de temps dure la construction ?",
         qEn: "How long will construction take?",
-        aFr: "La durée estimée est d'environ 18 mois à compter du démarrage.",
-        aEn: "The estimated construction period is approximately 18 months from commencement.",
+        aFr: `La durée estimée est d’environ ${BUILD_DURATION_MONTHS} mois à compter du démarrage effectif.`,
+        aEn: `The estimated construction period is approximately ${BUILD_DURATION_MONTHS} months from the actual start date.`,
       },
       {
         qFr: "Recevrai-je des nouvelles de l'avancement ?",
@@ -250,8 +271,8 @@ export const FAQ_SECTIONS = [
       {
         qFr: "Puis-je séjourner sur place pendant la construction ?",
         qEn: "Can I stay at Desa Laguna during the construction of my villa?",
-        aFr: "L'offre actuelle comprend 8 jours offerts pendant la période de construction, à prendre en une ou deux fois, selon les disponibilités et les conditions de l'offre.",
-        aEn: "The current acquisition offer includes 8 complimentary days during the construction period, taken in one or two stays, subject to availability and the applicable offer conditions.",
+        aFr: `${COMPLIMENTARY_STAY.nights} nuits offertes. ${COMPLIMENTARY_STAY.fr}`,
+        aEn: `${COMPLIMENTARY_STAY.nights} complimentary nights. ${COMPLIMENTARY_STAY.en}`,
       },
     ],
   },
@@ -291,8 +312,8 @@ export const FAQ_SECTIONS = [
       {
         qFr: "Y aura-t-il un parking ?",
         qEn: "Will there be parking available?",
-        aFr: "Le parking est intégré au plan directeur du domaine.",
-        aEn: "Parking facilities are included in the development master plan.",
+        aFr: "Le plan du domaine prévoit un espace de stationnement partagé. Les modalités d’accès sont à confirmer.",
+        aEn: "The estate plan includes a shared parking area. Access arrangements are to be confirmed.",
       },
       {
         qFr: "Puis-je vivre en permanence dans ma villa ?",
@@ -322,14 +343,14 @@ export const FAQ_SECTIONS = [
       {
         qFr: "Suis-je obligé de louer ma villa ?",
         qEn: "Am I required to rent out my villa?",
-        aFr: "Non. La participation au programme locatif est entièrement facultative.",
-        aEn: "No. Participation in the rental programme is entirely optional.",
+        aFr: "Vous pouvez réserver la villa à votre usage personnel, selon les conditions d’acquisition et le règlement du domaine.",
+        aEn: "You can keep the villa for personal use, subject to the purchase terms and community rules.",
       },
       {
         qFr: "Puis-je choisir ma propre société de gestion ?",
         qEn: "Can I choose my own rental management company?",
-        aFr: "Si vous exploitez votre villa en location dans le cadre du programme Desa Laguna, l'exploitation doit être assurée par Stay, partenaire de gestion désigné.",
-        aEn: "If you choose to operate your villa as a rental property under the Desa Laguna rental programme, rental operations must be managed through Stay, the designated property management partner.",
+        aFr: RENTAL_MANAGEMENT_TERMS.fr,
+        aEn: RENTAL_MANAGEMENT_TERMS.en,
       },
       {
         qFr: "Qu'est-ce que Stay ?",
@@ -373,34 +394,15 @@ export const FAQ_SECTIONS = [
         qEn: "How much rental income can my villa generate?",
         aFr: "Selon les projections financières actuelles, le revenu net annuel estimé varie selon le taux d'occupation et les hypothèses d'exploitation.",
         aEn: "Based on the current financial projections, estimated annual net rental income varies according to occupancy levels and operating assumptions.",
-        yields: [
-          {
-            occ: "70%",
-            value: "$32,030",
-            labelFr: "Rendement net indicatif : 10,10 % par an",
-            labelEn: "Indicative net yield: 10.10% per year",
-          },
-          {
-            occ: "80%",
-            value: "$37,670",
-            labelFr: "Rendement net indicatif : 11,88 % par an",
-            labelEn: "Indicative net yield: 11.88% per year",
-          },
-          {
-            occ: "90%",
-            value: "$43,557",
-            labelFr: "Rendement net indicatif : 13,74 % par an",
-            labelEn: "Indicative net yield: 13.74% per year",
-          },
-        ],
-        noteFr: "Sur la base d'un coût d'acquisition meublé de USD 317 000. Revenus et rendements estimés, non garantis.",
-        noteEn: "Based on a furnished acquisition cost of USD 317,000. Estimated income and yields are not guaranteed.",
+        yields: rentalYields,
+        noteFr: "Simulation d’une année locative complète à 300 USD par nuit, avec 90 % des réservations via des plateformes. Base de 317 000 USD avec mobilier, avant frais d’acquisition et fiscalité personnelle.",
+        noteEn: "Full rental-year simulation at USD 300 per night, with 90% of bookings through platforms. Based on USD 317,000 including furnishing, before acquisition costs and personal taxes.",
       },
       {
-        qFr: "Quel est le taux d'occupation actuel des villas existantes ?",
-        qEn: "What is the current occupancy rate of the existing villas?",
-        aFr: "Les premières villas en exploitation ont enregistré un taux d'occupation d'environ 87 % sur la période initiale débutée mi-octobre 2026. Il s'agit de données de démarrage, qui ne constituent pas un taux annuel établi.",
-        aEn: "The first operational Desa Laguna villas recorded an occupancy rate of approximately 87% during the initial operating period beginning in mid-October 2026. This is early operational data and should not be interpreted as an established annual occupancy rate.",
+        qFr: "Quel taux d’occupation la phase 1 a-t-elle enregistré au démarrage ?",
+        qEn: "What was Phase 1’s initial occupancy rate?",
+        aFr: `Les ${PHASE1_RENTAL_VILLA_COUNT} villas en location ont enregistré ${PHASE1_INITIAL_OCCUPANCY} % d’occupation sur la période de démarrage ouverte mi-octobre 2026, selon les données communiquées en décembre 2026. L’occupation future peut varier selon la saison et les conditions d’exploitation.`,
+        aEn: `The ${PHASE1_RENTAL_VILLA_COUNT} rental villas recorded ${PHASE1_INITIAL_OCCUPANCY}% occupancy during the initial operating period that began in mid-October 2026, as reported in December 2026. Future occupancy may vary with seasonality and operating conditions.`,
       },
       {
         qFr: "Les rendements sont-ils garantis ?",

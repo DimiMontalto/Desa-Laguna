@@ -1,20 +1,22 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext } from "react";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 
-const STORAGE_KEY = "desa-laguna-lang";
 const LanguageContext = createContext(null);
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState("fr");
+  const location = useRouterState({ select: (state) => state.location });
+  const navigate = useNavigate();
+  const lang = location.search.lang === "fr" ? "fr" : "en";
 
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "fr" || stored === "en") setLang(stored);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    window.localStorage.setItem(STORAGE_KEY, lang);
-  }, [lang]);
+  function setLang(next) {
+    navigate({
+      to: location.pathname,
+      search: (previous) => ({ ...previous, lang: next === "fr" ? "fr" : undefined }),
+      hash: location.hash,
+      replace: true,
+      resetScroll: false,
+    });
+  }
 
   return (
     <LanguageContext.Provider value={{ lang, setLang }}>{children}</LanguageContext.Provider>
@@ -23,14 +25,12 @@ export function LanguageProvider({ children }) {
 
 export function useLang() {
   const context = useContext(LanguageContext);
-  const lang = context?.lang ?? "fr";
-  const setLang = context?.setLang ?? (() => {});
+  const lang = context?.lang ?? "en";
 
   return {
     lang,
-    setLang,
+    setLang: context?.setLang ?? (() => {}),
     isEn: lang === "en",
-    // t("texte français", "english text")
     t: (fr, en) => (lang === "en" ? en : fr),
   };
 }

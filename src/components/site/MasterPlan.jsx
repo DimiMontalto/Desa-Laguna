@@ -3,7 +3,7 @@ import SectionHead from "@/components/site/SectionHead";
 import Phase3Plan from "@/components/site/Phase3Plan";
 import VillaDetailDialog from "@/components/site/VillaDetailDialog";
 import { useLang } from "@/lib/i18n";
-import { PHASE3_COUNT, PHASE3_OPTION_COUNT, PHASE3_VILLAS, VILLA_POSITIONS } from "@/lib/villas";
+import { PHASE3_AVAILABLE_COUNT, PHASE3_COUNT, PHASE3_OPTION_COUNT, PHASE3_VILLAS, VILLA_POSITIONS } from "@/lib/villas";
 
 export default function MasterPlan() {
   const { t, isEn } = useLang();
@@ -74,8 +74,8 @@ export default function MasterPlan() {
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-border pt-6">
           <span className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
             {t(
-              `${PHASE3_COUNT} villas · dont ${PHASE3_OPTION_COUNT} sous option · livraison 18 mois`,
-              `${PHASE3_COUNT} villas · ${PHASE3_OPTION_COUNT} under option · 18-month delivery`
+              `${PHASE3_COUNT} villas · ${PHASE3_AVAILABLE_COUNT} disponibles · ${PHASE3_OPTION_COUNT} sous option`,
+              `${PHASE3_COUNT} villas · ${PHASE3_AVAILABLE_COUNT} available · ${PHASE3_OPTION_COUNT} under option`
             )}
           </span>
           <span className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">

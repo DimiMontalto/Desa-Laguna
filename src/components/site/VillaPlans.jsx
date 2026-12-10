@@ -13,11 +13,11 @@ export default function VillaPlans() {
       label: t("Rez-de-chaussée", "Ground floor"),
       src: IMG.planGround,
       alt: t(
-        "Plan du rez-de-chaussée : séjour, salle à manger, cuisine, terrasse et bassin",
+        "Plan du rez-de-chaussée : séjour, salle à manger, cuisine, terrasse et piscine",
         "Ground floor plan: living room, dining room, kitchen, deck and pool"
       ),
       rooms: t(
-        "Séjour et salle à manger ouverts sur la terrasse et le bassin privé, cuisine en L, cellier, WC invités et escalier.",
+        "Séjour et salle à manger ouverts sur la terrasse et la piscine privée, cuisine en L, cellier, WC invités et escalier.",
         "Open living and dining room facing the deck and private pool, L-shaped kitchen, storage, guest WC and stairs."
       ),
     },
@@ -45,7 +45,7 @@ export default function VillaPlans() {
             eyebrow={t("Les plans", "The plans")}
             title={t("La villa, niveau par niveau.", "The villa, level by level.")}
             intro={t(
-              "Deux chambres en suite à l'étage, un rez-de-chaussée ouvert sur le bassin : la villa se lit d'un seul regard.",
+              "Deux chambres en suite à l'étage, un rez-de-chaussée ouvert sur la piscine : la villa se lit d'un seul regard.",
               "Two en-suite bedrooms upstairs, a ground floor opening onto the pool: the villa reads at a glance."
             )}
           />

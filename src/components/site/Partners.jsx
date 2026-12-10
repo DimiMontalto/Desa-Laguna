@@ -1,5 +1,6 @@
 import SectionHead from "@/components/site/SectionHead";
 import { useLang } from "@/lib/i18n";
+import { RENTAL_MANAGEMENT_TERMS } from "@/lib/villas";
 
 export default function Partners() {
   const { t } = useLang();
@@ -20,9 +21,9 @@ export default function Partners() {
       ],
     },
     {
-      label: t("02 — Exploitation", "02 — Operations"),
+      label: t("Gestion locative", "Rental management"),
       name: "Stay",
-      price: t("Commission 15 %", "15% commission"),
+      price: t("Commission indicative de 15 %", "Indicative 15% commission"),
       text: t(
         "Positionnement, tarification dynamique, accueil des voyageurs, ménage et reporting. Vos revenus suivis, votre villa entretenue, sans effort quotidien.",
         "Positioning, dynamic pricing, guest welcome, housekeeping and reporting. Your income tracked, your villa maintained, without daily effort."
@@ -39,15 +40,8 @@ export default function Partners() {
     <section id="partenaires" className="scroll-mt-24 py-20 sm:py-28">
       <div className="container-x">
         <SectionHead
-          eyebrow={t("Partenaires optionnels", "Optional partners")}
-          title={t(
-            "De la coque vide à la villa qui rapporte.",
-            "From an empty shell to a villa that earns."
-          )}
-          intro={t(
-            "Deux maisons partenaires, choisies pour leur exigence. Vous pouvez les activer, ou gérer votre villa comme vous l'entendez.",
-            "Two partner houses, chosen for their standards. You can bring them in, or run your villa exactly as you wish."
-          )}
+          title={t("Mobilier et gestion locative", "Furnishing and rental management")}
+          intro={t(RENTAL_MANAGEMENT_TERMS.fr, RENTAL_MANAGEMENT_TERMS.en)}
         />
 
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
@@ -73,8 +67,8 @@ export default function Partners() {
 
         <p className="mt-6 text-[11.5px] leading-[1.7] text-muted-foreground">
           {t(
-            "Services optionnels, facturés séparément. Les tarifs définitifs dépendent de la surface de la villa et du niveau de finition retenu.",
-            "Optional services, billed separately. Final pricing depends on the villa's size and the finish level chosen."
+            "Le mobilier est proposé en supplément. Les prestations et frais de gestion locative sont précisés dans le contrat de gestion.",
+            "Furnishing is available at an additional cost. Rental services and fees are set out in the management agreement."
           )}
         </p>
       </div>

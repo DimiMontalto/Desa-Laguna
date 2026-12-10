@@ -47,7 +47,7 @@ export default function Amenities() {
     },
     {
       icon: Waves,
-      title: t("Plage à 1 minute à pied", "Beach 1 minute on foot"),
+      title: t("Plage à pied", "Beach access on foot"),
       text: t(
         "Mushroom Bay et son sable clair, accessibles à pied.",
         "Mushroom Bay and its pale sand, a short walk away."
@@ -79,10 +79,10 @@ export default function Amenities() {
     },
     {
       icon: Car,
-      title: t("Parking privé", "Private parking"),
+      title: t("Stationnement partagé", "Shared parking"),
       text: t(
-        "Une place sécurisée pour les résidents.",
-        "A secure space for residents."
+        "Un espace de stationnement partagé est prévu au plan du domaine.",
+        "The estate plan includes a shared parking area."
       ),
     },
     {

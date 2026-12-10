@@ -7,17 +7,10 @@ import ComplexAccess from "@/components/complex/ComplexAccess";
 import NextSteps from "@/components/site/NextSteps";
 import { useLang } from "@/lib/i18n";
 
+import { pageHead } from "@/lib/seo";
+
 export const Route = createFileRoute("/_site/complexe")({
-  head: () => ({
-    meta: [
-      { title: "Le complexe — padel, pétanque et espaces résidents | Desa Laguna" },
-      {
-        name: "description",
-        content:
-          "Padel, pétanque, jardin, lounge et barbecue : les espaces partagés de Desa Laguna, à Nusa Lembongan, strictement réservés aux résidents.",
-      },
-    ],
-  }),
+  head: ({ match }) => pageHead("/complexe", match.search.lang),
   component: ComplexePage,
 });
 
@@ -37,7 +30,7 @@ function ComplexePage() {
         items={[
           {
             eyebrow: t("La villa", "The villa"),
-            title: t("Deux chambres, un bassin privé", "Two bedrooms, a private pool"),
+            title: t("Deux chambres, une piscine privée", "Two bedrooms, a private pool"),
             text: t(
               "Le plan, les matériaux et le prix et les inclusions de la phase 3.",
               "The plan, the materials and the price and inclusions for Phase 3."
@@ -53,8 +46,7 @@ function ComplexePage() {
               "Villas 11 to 15: status, price and online reservation."
             ),
             cta: t("Voir les disponibilités", "See availability"),
-            to: "/villas",
-            hash: "parcelles",
+            to: "/availability",
           },
           {
             eyebrow: t("Avant de décider", "Before deciding"),

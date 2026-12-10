@@ -1,19 +1,23 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { MessageCircle } from "lucide-react";
+import { FileText } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { CONTACT, IMG } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
-import { PHASE3_AVAILABLE_COUNT, PHASE3_COUNT, PHASE3_OPTION_COUNT } from "@/lib/villas";
+import {
+  PHASE1_INITIAL_OCCUPANCY,
+  PHASE1_RENTAL_VILLA_COUNT,
+  PHASE3_AVAILABLE_COUNT,
+  PHASE3_BUILD_START,
+  PHASE3_COUNT,
+  PHASE3_OPTION_COUNT,
+} from "@/lib/villas";
+import { BUILD_DURATION_MONTHS } from "@/lib/paymentSchedule";
 
 export default function BayHero() {
   const { lang, t } = useLang();
   const reduce = useReducedMotion();
   const isEn = lang === "en";
-  const dossierUrl = CONTACT.investorDossierUrl(t(
-    "Bonjour, je souhaite recevoir le dossier investisseur de la phase 3 de Desa Laguna.",
-    "Hello, I would like to receive the investor pack for Desa Laguna Phase 3."
-  ));
 
   const stats = [
     {
@@ -31,7 +35,19 @@ export default function BayHero() {
     },
     {
       label: t("Durée de construction", "Construction timeline"),
-      value: t("18 mois", "18 months"),
+      value: t(`Environ ${BUILD_DURATION_MONTHS} mois`, `About ${BUILD_DURATION_MONTHS} months`),
+      sub: t(
+        `Démarrage prévu en ${PHASE3_BUILD_START.fr}, sous réserve des conditions du projet`,
+        `Target start in ${PHASE3_BUILD_START.en}, subject to project conditions`
+      ),
+    },
+    {
+      label: t("Occupation initiale · phase 1", "Initial occupancy · Phase 1"),
+      value: t(`${PHASE1_INITIAL_OCCUPANCY} %`, `${PHASE1_INITIAL_OCCUPANCY}%`),
+      sub: t(
+        `${PHASE1_RENTAL_VILLA_COUNT} villas en location · données de démarrage`,
+        `${PHASE1_RENTAL_VILLA_COUNT} rental villas · early operating figures`
+      ),
     },
   ];
 
@@ -45,6 +61,8 @@ export default function BayHero() {
       >
         <Image
           src={IMG.bayView}
+          loading="eager"
+          fetchPriority="high"
           alt={t(
             "Vue aérienne de Mushroom Bay, Nusa Lembongan",
             "Aerial view of Mushroom Bay, Nusa Lembongan"
@@ -71,7 +89,7 @@ export default function BayHero() {
         <div className="max-w-[54rem]">
           <span className="inline-flex items-center gap-2.5 border border-bay-sand/40 px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-bay-sand/90">
             <span className="h-1.5 w-1.5 rounded-full bg-bay-coral" aria-hidden="true" />
-            {t("Phase 3 · 5 villas · dernière phase", "Phase 3 · 5 villas · final phase")}
+            {t(`Phase 3 · ${PHASE3_COUNT} villas · dernière phase`, `Phase 3 · ${PHASE3_COUNT} villas · final phase`)}
           </span>
 
           <h1 className="bay-display mt-6 text-[clamp(2.5rem,6.2vw,5.2rem)] text-bay-sand">
@@ -88,16 +106,16 @@ export default function BayHero() {
 
           <p className="bay-lead mt-6 max-w-[40rem] text-bay-sand/85">
             {t(
-              "Villas de deux chambres avec bassin privé, à une minute à pied de la plage. Bail prévu jusqu’en août 2067, à confirmer dans l’acte définitif.",
-              "Two-bedroom villas with private pools, a one-minute walk from the beach. Leasehold through August 2067, subject to confirmation in the final agreement."
+              "Villas de deux chambres avec piscine privée, à quelques pas de la plage de Mushroom Bay. Bail prévu jusqu’en août 2067, à confirmer dans l’acte définitif.",
+              "Two-bedroom villas with private pools, a short walk from Mushroom Bay beach. Leasehold through August 2067, subject to confirmation in the final agreement."
             )}
           </p>
 
           <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <a href={dossierUrl} target="_blank" rel="noreferrer" className="bay-btn bay-btn--coral">
-              <MessageCircle aria-hidden="true" className="h-4 w-4" strokeWidth={1.6} />
-              {t("Demander le dossier investisseur", "Request the investor pack")}
-            </a>
+            <Link to="/brochure" className="bay-btn bay-btn--coral">
+              <FileText aria-hidden="true" className="h-4 w-4" strokeWidth={1.6} />
+              {t("Demander le dossier investisseur", "Request the investment brochure")}
+            </Link>
             <a href={CONTACT.whatsappCall} target="_blank" rel="noreferrer" className="bay-btn bay-btn--ghost">
               {t("Planifier un appel privé", "Schedule a private call")}
             </a>
@@ -111,7 +129,7 @@ export default function BayHero() {
           </div>
         </div>
 
-        <dl className="grid grid-cols-1 gap-6 rounded-xl border border-bay-sand/15 bg-bay-lagoon/85 px-6 py-6 backdrop-blur-sm sm:grid-cols-3 sm:gap-8 sm:px-8">
+        <dl className="grid grid-cols-2 gap-5 rounded-xl border border-bay-sand/15 bg-bay-lagoon/85 px-5 py-6 backdrop-blur-sm sm:gap-8 sm:px-8 lg:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label}>
               <dt className="bay-coord text-bay-sand/60">{stat.label}</dt>

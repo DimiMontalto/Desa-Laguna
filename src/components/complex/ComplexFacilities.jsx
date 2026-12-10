@@ -44,21 +44,21 @@ export default function ComplexFacilities() {
     },
     {
       icon: Car,
-      title: t("Parking privé", "Private parking"),
+      title: t("Stationnement partagé", "Shared parking"),
       text: t(
-        "Quatre places à l'entrée du domaine, réservées aux résidents. L'accès voiture s'arrête là : le reste se fait à pied.",
-        "Four spaces at the entrance to the estate, reserved for residents. Car access stops there: the rest is on foot."
+        "Un espace de stationnement partagé figure au plan du domaine. Les modalités d’accès sont à confirmer.",
+        "The estate plan includes a shared parking area. Access arrangements are to be confirmed."
       ),
-      meta: t("4 places · portail contrôlé", "4 spaces · gated access"),
+      meta: t("Au plan du domaine", "Included in the estate plan"),
     },
     {
       icon: Waves,
       title: t("Deux accès plage", "Two beach accesses"),
       text: t(
-        "Deux passages privés vers Mushroom Bay, à une minute à pied des villas. Douches extérieures et rangement de matériel de plongée.",
-        "Two private passages to Mushroom Bay, one minute on foot from the villas. Outdoor showers and dive-gear storage."
+        "Deux passages piétons privés relient le domaine à la plage de Mushroom Bay.",
+        "Two private footpaths connect the estate to Mushroom Bay beach."
       ),
-      meta: t("1 minute à pied de la plage", "1 minute on foot from the beach"),
+      meta: t("Accès à pied", "Access on foot"),
     },
   ];
 

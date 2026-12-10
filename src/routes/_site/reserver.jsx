@@ -8,18 +8,11 @@ import BookingSuccess from "@/components/booking/BookingSuccess";
 import { useLang } from "@/lib/i18n";
 import { PHASE3_COUNT, PHASE3_OPTION_COUNT } from "@/lib/villas";
 
+import { pageHead } from "@/lib/seo";
+
 export const Route = createFileRoute("/_site/reserver")({
   validateSearch: (search) => ({ type: search.type, plot: search.plot }),
-  head: () => ({
-    meta: [
-      { title: "Réserver une visite privée — Desa Laguna phase 3" },
-      {
-        name: "description",
-        content:
-          "Réservez une visite privée de Desa Laguna et de la phase 3 : villa livrée, domaine, plans et parcelles disponibles à Nusa Lembongan, Bali.",
-      },
-    ],
-  }),
+  head: ({ match }) => pageHead("/reserver", match.search.lang),
   component: ReserverPage,
 });
 

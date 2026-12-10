@@ -14,8 +14,8 @@ export default function SiteFooter() {
             <BrandLogo className="h-32" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               {t(
-                "Une communauté de villas les pieds dans l'eau, à Mushroom Bay, Nusa Lembongan. Vivre l'île, louer, transmettre — jusqu'en 2067.",
-                "A community of beachfront villas in Mushroom Bay, Nusa Lembongan. Live on the island, rent it out, pass it on — through 2067."
+                "Un domaine de villas avec piscine privée près de Mushroom Bay, à Nusa Lembongan.",
+                "An estate of private pool villas near Mushroom Bay in Nusa Lembongan."
               )}
             </p>
           </div>
@@ -31,8 +31,8 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/villas" hash="parcelles" className="text-foreground/80 hover:text-primary">
-                  {t("Les 5 villas", "The 5 villas")}
+                <Link to="/availability" className="text-foreground/80 hover:text-primary">
+                  {t("Disponibilités", "Availability")}
                 </Link>
               </li>
               <li>
@@ -41,8 +41,23 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/villas" hash="investissement" className="text-foreground/80 hover:text-primary">
+                <Link to="/investment" className="text-foreground/80 hover:text-primary">
                   {t("Rendements locatifs", "Rental returns")}
+                </Link>
+              </li>
+              <li>
+                <Link to="/australia" className="text-foreground/80 hover:text-primary">
+                  {t("Investir depuis l’Australie", "Investing from Australia")}
+                </Link>
+              </li>
+              <li>
+                <Link to="/track-record" className="text-foreground/80 hover:text-primary">
+                  {t("Résultats de la phase 1", "Phase 1 track record")}
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="text-foreground/80 hover:text-primary">
+                  {t("À propos de Desa Laguna", "About Desa Laguna")}
                 </Link>
               </li>
               <li>
@@ -78,6 +93,16 @@ export default function SiteFooter() {
                   WhatsApp {CONTACT.phoneDisplay}
                 </a>
               </li>
+              <li>
+                <Link to="/brochure" className="text-foreground/80 hover:text-primary">
+                  {t("Demander le dossier investisseur", "Request the investment brochure")}
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy" className="text-foreground/80 hover:text-primary">
+                  {t("Confidentialité", "Privacy")}
+                </Link>
+              </li>
               <li className="text-muted-foreground">
                 {t("Nusa Lembongan, Bali, Indonésie", "Nusa Lembongan, Bali, Indonesia")}
               </li>
@@ -88,8 +113,8 @@ export default function SiteFooter() {
         <div className="mt-12 border-t border-border pt-6">
           <p className="text-[11px] leading-relaxed text-muted-foreground">
             {t(
-              "Desa Laguna — Nusa Lembongan, Bali. Les projections de rendement sont illustratives et non contractuelles ; elles dépendent de l'occupation, des tarifs et des charges d'exploitation réelles. Le régime est un leasehold jusqu'en août 2067.",
-              "Desa Laguna — Nusa Lembongan, Bali. Return projections are illustrative and non-binding; they depend on actual occupancy, rates and operating costs. Tenure is leasehold until August 2067."
+              "Desa Laguna — Nusa Lembongan, Bali. Les projections de rendement sont illustratives et non contractuelles ; elles dépendent de l'occupation, des tarifs et des charges d'exploitation réelles. L’échéance du bail indiquée est août 2067, sous réserve de l’acte définitif.",
+              "Desa Laguna — Nusa Lembongan, Bali. Return projections are illustrative and non-binding; they depend on actual occupancy, rates and operating costs. The stated lease end is August 2067, subject to the final agreement."
             )}
           </p>
           <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">

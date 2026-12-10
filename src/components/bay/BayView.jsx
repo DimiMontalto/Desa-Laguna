@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Image } from "@/components/ui/image";
 import { IMG } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
+import { ESTATE_VILLA_COUNT } from "@/lib/villas";
 
 export default function BayView() {
   const { lang, t } = useLang();
@@ -9,8 +10,8 @@ export default function BayView() {
   const isEn = lang === "en";
 
   const facts = [
-    { label: t("Distance à la plage", "Distance to the beach"), value: t("1 min à pied", "1 min walk") },
-    { label: t("Villas sur le domaine", "Villas on the estate"), value: "15" },
+    { label: t("Accès à la plage", "Beach access"), value: t("À pied", "On foot") },
+    { label: t("Villas au total, sur trois phases", "Villas across three phases"), value: ESTATE_VILLA_COUNT },
     { label: t("Depuis Sanur (bateau)", "From Sanur (boat)"), value: "30 min" },
     { label: t("Baie abritée", "Sheltered bay"), value: t("Eau calme", "Calm water") },
   ];

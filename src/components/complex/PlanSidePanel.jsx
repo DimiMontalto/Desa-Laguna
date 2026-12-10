@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { VILLA_STATUS } from "@/components/site/VillaDetailDialog";
-import { PHASE3_COUNT, PHASE3_OPTION_COUNT, villaName } from "@/lib/villas";
+import { ESTATE_VILLA_COUNT, PHASE1_COUNT, PHASE2_COUNT, PHASE3_COUNT, PHASE3_OPTION_COUNT, villaName } from "@/lib/villas";
 import { useLang } from "@/lib/i18n";
 
 export default function PlanSidePanel({ villa, positionLabel }) {
@@ -60,12 +60,13 @@ export default function PlanSidePanel({ villa, positionLabel }) {
               {t("Le domaine", "The estate")}
             </p>
             <p className="mt-4 font-heading text-[clamp(1.6rem,2.4vw,2.1rem)] font-light leading-[1.1]">
-              {t("15 villas, 3 phases, 2 accès plage.", "15 villas, 3 phases, 2 beach accesses.")}
+              {t(`${ESTATE_VILLA_COUNT} villas en trois phases`, `${ESTATE_VILLA_COUNT} villas across three phases`)}
             </p>
 
             <dl className="mt-7 space-y-4">
               {[
-                { label: t("Villas livrées", "Delivered villas"), value: "10" },
+                { label: t("Phase 1 · villas livrées et vendues", "Phase 1 · villas completed and sold"), value: PHASE1_COUNT },
+                { label: t("Phase 2 · villas pour investisseurs privés", "Phase 2 · villas for private investors"), value: PHASE2_COUNT },
                 {
                   label: t(
                     `Villas phase 3 · ${PHASE3_OPTION_COUNT} sous option`,

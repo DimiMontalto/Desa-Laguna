@@ -252,22 +252,10 @@ export default function MasterPlanMap({ active, t, selected, hovered, onHover, o
           <text x="135" y="614" textAnchor="middle" className="fill-muted-foreground text-[9px] uppercase tracking-[0.16em]">
             {t("Parking", "Parking")}
           </text>
-          {[0, 1].map((row) =>
-            [0, 1].map((col) => (
-              <circle
-                key={`${row}-${col}`}
-                cx={98 + col * 74}
-                cy={652 + row * 32}
-                r="9"
-                className="fill-background stroke-foreground"
-                strokeOpacity="0.3"
-                strokeWidth="1"
-              />
-            ))
-          )}
+
         </g>
 
-        {/* VILLAS 11 à 15 — disponibles */}
+        {/* Phase 3 */}
         <g style={{ opacity: opacityFor("open"), transition: "opacity 300ms" }}>
           <rect
             x="240"

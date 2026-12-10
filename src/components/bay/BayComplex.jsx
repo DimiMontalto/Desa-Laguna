@@ -4,6 +4,7 @@ import { ArrowUpRight, Waves, Droplets, Trees, Dumbbell, Armchair, ShieldCheck, 
 import { Image } from "@/components/ui/image";
 import { IMG } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
+import { COMPLIMENTARY_STAY, ESTATE_VILLA_COUNT } from "@/lib/villas";
 
 const icons = [Droplets, Waves, Trees, Dumbbell, Armchair, ShieldCheck];
 
@@ -14,17 +15,17 @@ export default function BayComplex() {
 
   const features = [
     {
-      title: t("Bassin privé", "Private pool"),
+      title: t("Piscine privée", "Private pool"),
       text: t(
-        "Chaque villa a son bassin privé, tourné vers le jardin clos.",
+        "Chaque villa dispose d’une piscine privée ouverte sur le jardin clos.",
         "Every villa has its own private pool, facing the walled garden."
       ),
     },
     {
-      title: t("Les pieds dans la baie", "On the bay"),
+      title: t("Accès à la plage", "Beach access"),
       text: t(
-        "Une minute à pied entre la porte et le sable par un chemin privé, cent mètres du cœur du domaine.",
-        "One minute on foot between your door and the sand along a private path, a hundred metres from the complex."
+        "Un chemin privé relie le domaine à la plage de Mushroom Bay.",
+        "A private path connects the estate to Mushroom Bay beach."
       ),
     },
     {
@@ -61,19 +62,19 @@ export default function BayComplex() {
             <h2 className="bay-h2 mt-5 text-bay-sand">
               {isEn ? (
                 <>
-                  Fifteen villas, one single <em className="italic">estate</em>.
+                  {ESTATE_VILLA_COUNT} villas, one <em className="italic">estate</em>.
                 </>
               ) : (
                 <>
-                  Quinze villas, un seul <em className="italic">domaine</em>.
+                  {ESTATE_VILLA_COUNT} villas, un <em className="italic">domaine</em>.
                 </>
               )}
             </h2>
           </div>
           <p className="bay-lead text-bay-sand/75 lg:col-span-5">
             {t(
-              "Desa Laguna n'est pas une résidence de plus : c'est un domaine clos de quinze villas, construit en trois phases, où tout est à deux minutes à pied — le padel, la pétanque, le lounge et la plage. Mushroom Bay, l'une des plus belles plages de l'île de Lembongan, s'atteint directement en bateau depuis Bali.",
-              "Desa Laguna is not just another residence: it is a gated estate of fifteen villas, built in three phases, where everything is two minutes on foot — padel, pétanque, the lounge and the beach. Mushroom Bay, one of the most beautiful beaches on Lembongan island, is reached directly by boat from Bali."
+              "Desa Laguna se développe en trois phases près de Mushroom Bay. Les jardins tropicaux, le padel, la pétanque et le lounge se partagent entre résidents.",
+              "Desa Laguna is being developed in three phases near Mushroom Bay. Residents share tropical gardens, padel and pétanque courts, and an outdoor lounge."
             )}
           </p>
         </div>
@@ -149,7 +150,7 @@ export default function BayComplex() {
               { fr: "Cuisine équipée", en: "Fitted kitchen" },
               { fr: "2 salles de bain + 1 WC", en: "2 bathrooms + 1 WC" },
               { fr: "Séjour ouvert", en: "Open living area" },
-              { fr: "Bassin privé", en: "Private pool" },
+              { fr: "Piscine privée", en: "Private pool" },
               { fr: "Jardin clos", en: "Walled garden" },
             ].map((item) => (
               <span key={item.en} className="text-[13px] text-bay-sand/80">
@@ -168,8 +169,8 @@ export default function BayComplex() {
           <p className="mt-6 flex items-start gap-2.5 border-t border-bay-sand/20 pt-5 text-[13px] leading-[1.6] text-bay-sand">
             <Gift className="mt-0.5 h-3.5 w-3.5 shrink-0 text-bay-coral" strokeWidth={1.6} />
             {t(
-              "Pour toute acquisition : 8 jours offerts dans l'une des résidences Desa Laguna pendant la construction, à prendre en une ou deux fois.",
-              "With every purchase: 8 days offered in one of the Desa Laguna residences during construction, taken in one or two stays."
+              `${COMPLIMENTARY_STAY.nights} nuits offertes. ${COMPLIMENTARY_STAY.fr}`,
+              `${COMPLIMENTARY_STAY.nights} complimentary nights. ${COMPLIMENTARY_STAY.en}`
             )}
           </p>
         </div>

@@ -23,8 +23,8 @@ export default function EditorialBand() {
             </h2>
             <p className="mt-6 max-w-md text-[15px] leading-[1.8] text-primary-foreground/70">
               {t(
-                "Desa Laguna n'est ni un resort ni un club : un quartier de quinze villas à Mushroom Bay, où l'on arrive en bateau, où l'on marche pieds nus, et où la seule animation est celle que l'on crée. Le padel, la pétanque et la grande table restent entre résidents.",
-                "Desa Laguna is neither a resort nor a club: a neighbourhood of fifteen villas in Mushroom Bay, where you arrive by boat, walk barefoot, and the only entertainment is the one you create. The padel court, the pétanque court and the long table stay among residents."
+                "Desa Laguna est un domaine privé près de Mushroom Bay. Les villas disposent chacune d’une piscine, et les résidents se retrouvent autour du court de padel, du terrain de pétanque et de la grande table du lounge.",
+                "Desa Laguna is a private estate near Mushroom Bay. Each villa has a private pool, and residents share the padel court, pétanque court and the lounge’s long table."
               )}
             </p>
 
@@ -58,7 +58,7 @@ export default function EditorialBand() {
                 />
               </div>
               <figcaption className="mt-3 text-[10px] uppercase tracking-[0.18em] text-primary-foreground/50">
-                {t("Mushroom Bay, à 1 minute à pied", "Mushroom Bay, one minute on foot")}
+                {t("Mushroom Bay, accessible à pied", "Mushroom Bay, within walking distance")}
               </figcaption>
             </figure>
             <figure className="mt-8">

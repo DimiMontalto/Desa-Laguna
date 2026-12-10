@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import BrandLogo from "@/components/site/BrandLogo";
-import { CONTACT } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
 
 export default function SiteHeader() {
@@ -10,11 +9,15 @@ export default function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   const links = [
-    { label: t("La villa", "The villa"), to: "/villas" },
-    { label: t("Le complexe", "The complex"), to: "/complexe" },
-    { label: t("Disponibilités", "Availability"), to: "/villas", hash: "parcelles" },
-    { label: t("Photos", "Photos"), to: "/villas", hash: "galerie" },
+    { label: t("Accueil", "Home"), to: "/" },
+    { label: t("Villas", "Villas"), to: "/villas" },
+    { label: t("Disponibilités", "Availability"), to: "/availability" },
+    { label: t("Le domaine", "The estate"), to: "/complexe" },
+    { label: t("Investissement", "Investment"), to: "/investment" },
+    { label: t("Réalisations", "Track record"), to: "/track-record" },
+    { label: t("À propos", "About"), to: "/about" },
     { label: "FAQ", to: "/faq" },
+    { label: t("Contact", "Contact"), to: "/", hash: "contact" },
   ];
 
   const switcher = (
@@ -23,7 +26,7 @@ export default function SiteHeader() {
       role="group"
       aria-label={t("Langue", "Language")}
     >
-      {["fr", "en"].map((code) => (
+      {["en", "fr"].map((code) => (
         <button
           key={code}
           type="button"
@@ -44,18 +47,19 @@ export default function SiteHeader() {
       <div className="container-x flex h-[102px] items-center justify-between gap-4 sm:h-[132px]">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <BrandLogo className="h-[76px] sm:h-[108px]" />
-          <span className="hidden text-[9px] uppercase tracking-[0.3em] text-muted-foreground sm:inline">
+          <span className="hidden text-[9px] uppercase tracking-[0.3em] text-muted-foreground 2xl:inline">
             Nusa Lembongan
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-3 xl:flex 2xl:gap-5">
           {links.map((link) => (
             <Link
               key={`${link.to}-${link.hash || "top"}`}
               to={link.to}
               hash={link.hash}
-              className="text-[12px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
+              className="whitespace-nowrap text-[11px] uppercase tracking-[0.10em] text-muted-foreground transition-colors hover:text-foreground"
+              activeOptions={{ exact: true, includeHash: Boolean(link.hash) }}
               activeProps={{ className: "text-foreground" }}
             >
               {link.label}
@@ -65,24 +69,16 @@ export default function SiteHeader() {
 
         <div className="flex items-center gap-2">
           {switcher}
-          <a
-            href={CONTACT.whatsappCall}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden h-10 items-center rounded-[3px] bg-primary px-5 text-[11px] font-medium uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-foreground lg:inline-flex"
-          >
-            {t("Réserver un appel", "Book a call")}
-          </a>
           <Link
-            to="/reserver"
-            className="hidden h-10 items-center rounded-[3px] border border-foreground px-5 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors hover:bg-foreground hover:text-background sm:inline-flex"
+            to="/brochure"
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-[3px] bg-primary px-4 text-[11px] font-medium uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-foreground sm:inline-flex"
           >
-            {t("Visiter", "Viewing")}
+            {t("Dossier investisseur", "Investor brochure")}
           </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-border lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-border xl:hidden"
             aria-label={open ? t("Fermer le menu", "Close menu") : t("Ouvrir le menu", "Open menu")}
             aria-expanded={open}
           >
@@ -92,8 +88,8 @@ export default function SiteHeader() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background lg:hidden">
-          <nav className="container-x flex flex-col py-2">
+        <div className="border-t border-border bg-background xl:hidden">
+          <nav className="container-x flex max-h-[calc(100dvh-140px)] flex-col overflow-y-auto py-2">
             {links.map((link) => (
               <Link
                 key={`${link.to}-${link.hash || "top"}`}
@@ -105,15 +101,13 @@ export default function SiteHeader() {
                 {link.label}
               </Link>
             ))}
-            <a
-              href={CONTACT.whatsappCall}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to="/brochure"
               onClick={() => setOpen(false)}
               className="mt-3 inline-flex h-11 items-center justify-center rounded-[3px] bg-primary text-[11px] uppercase tracking-[0.16em] text-primary-foreground"
             >
-              {t("Réserver un appel", "Book a call")}
-            </a>
+              {t("Demander le dossier investisseur", "Request the investment brochure")}
+            </Link>
             <Link
               to="/reserver"
               onClick={() => setOpen(false)}

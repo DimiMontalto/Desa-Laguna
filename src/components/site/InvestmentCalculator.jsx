@@ -6,12 +6,23 @@ import ChannelPicker from "@/components/site/investment/ChannelPicker";
 import InvestmentResults from "@/components/site/investment/InvestmentResults";
 import InvestmentScenarios from "@/components/site/investment/InvestmentScenarios";
 import { useLang } from "@/lib/i18n";
-import { computeModel, DEFAULT_INPUTS, money, OPEX_REF_OCCUPANCY } from "@/lib/roi";
+import { BUILD_DURATION_MONTHS } from "@/lib/paymentSchedule";
+import {
+  computeModel,
+  currentMonth,
+  DEFAULT_INPUTS,
+  LEASEHOLD_END_MONTH,
+  OPEX_REF_OCCUPANCY,
+  pct,
+  usd,
+} from "@/lib/roi";
+import { PHASE3_BUILD_START } from "@/lib/villas";
 
 export default function InvestmentCalculator() {
   const { t, isEn } = useLang();
-  const [inputs, setInputs] = useState(DEFAULT_INPUTS);
+  const [inputs, setInputs] = useState(() => ({ ...DEFAULT_INPUTS, startMonth: currentMonth() }));
   const model = computeModel(inputs);
+  const maxYears = Math.ceil(model.availableMonths / 12);
 
   const set = (key) => (value) => setInputs((prev) => ({ ...prev, [key]: value }));
   const setChannel = (channel) =>
@@ -21,26 +32,20 @@ export default function InvestmentCalculator() {
     <section id="simulateur" className="scroll-mt-24 py-20 sm:py-28">
       <div className="container-x">
         <SectionHead
-          eyebrow={t("Simulateur", "Simulator")}
-          title={t(
-            "Faites varier l'occupation et le canal, le rendement suit.",
-            "Vary occupancy and channel; the return follows."
-          )}
+          title={t("Simulateur de rendement locatif", "Rental return calculator")}
           intro={t(
-            "Réglez l'occupation, le tarif et le canal de réservation : le ROI annuel, le TRI (IRR) et le rendement cumulé se recalculent instantanément. La gestion et la fiscalité sont fixées ; les charges d'exploitation suivent l'occupation (part variable).",
-            "Set occupancy, nightly rate and booking channel: net annual ROI, IRR and cumulative return recalculate instantly. Management and tax are fixed; operating costs follow occupancy through their variable share."
+            "Ajustez l’occupation, le tarif et vos coûts. Le simulateur estime le rendement de la première année et les flux depuis le premier versement.",
+            "Adjust occupancy, the nightly rate and your costs. The calculator estimates first-year returns and cash flow from the first payment."
           )}
         />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-          <div className="rounded-[12px] border border-border bg-card p-8">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-              {t("Vos hypothèses", "Your assumptions")}
-            </p>
+        <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div className="rounded-[12px] border border-border bg-card p-6 sm:p-8">
+            <h3 className="eyebrow">{t("Vos hypothèses", "Your assumptions")}</h3>
 
             <div className="mt-7 space-y-6">
               <CalcSlider
-                label={t("Taux d'occupation", "Occupancy rate")}
+                label={t("Taux d’occupation", "Occupancy rate")}
                 value={inputs.occupancy}
                 min={30}
                 max={100}
@@ -53,47 +58,57 @@ export default function InvestmentCalculator() {
                 min={100}
                 max={800}
                 step={10}
-                suffix=" $"
+                suffix=" USD"
                 onChange={set("rate")}
               />
               <ChannelPicker
-                label={t("Canal de réservation", "Booking channel")}
+                label={t("Plateforme principale", "Main booking platform")}
                 value={{ id: inputs.channel, pct: inputs.otaPct }}
                 onChange={setChannel}
                 isEn={isEn}
-                hint={t(
-                  "Commission appliquée par canal : Booking.com et Expedia 15 %, Airbnb 3 %, autres OTA 18 %, réservation directe 0 %.",
-                  "Commission by channel: Booking.com and Expedia 15%, Airbnb 3%, other OTAs 18%, direct booking 0%."
-                )}
+              />
+              <CalcSlider
+                label={t("Part des réservations via la plateforme", "Share of bookings via the platform")}
+                value={model.otaSharePct}
+                min={0}
+                max={100}
+                disabled={inputs.channel === "direct"}
+                suffix=" %"
+                onChange={set("otaSharePct")}
               />
 
               <div className="space-y-3">
                 <CalcFixedRow
-                  label={t("Charges d'exploitation / an", "Annual operating costs")}
-                  value={`${money(model.opex, isEn)} $`}
+                  label={t("Charges d’exploitation annuelles", "Annual operating costs")}
+                  value={usd(model.opex, isEn)}
                   note={t(
-                    `${money(inputs.opex, isEn)} $ à ${OPEX_REF_OCCUPANCY} % d'occupation · ${inputs.opexVariablePct} % variable`,
-                    `$${money(inputs.opex, isEn)} at ${OPEX_REF_OCCUPANCY}% occupancy · ${inputs.opexVariablePct}% variable`
+                    `${usd(inputs.opex, isEn)} à ${pct(OPEX_REF_OCCUPANCY, isEn, 0)} d’occupation. ${pct(inputs.opexVariablePct, isEn, 0)} des charges varient avec l’occupation.`,
+                    `${usd(inputs.opex, isEn)} at ${pct(OPEX_REF_OCCUPANCY, isEn, 0)} occupancy. ${pct(inputs.opexVariablePct, isEn, 0)} of costs vary with occupancy.`
                   )}
                 />
                 <CalcFixedRow
-                  label={t("Gestion Stay", "Stay management")}
-                  value={`${inputs.mgmtPct} %`}
-                  tag={t("fixe", "fixed")}
-                  note={t(
-                    "Pricing, accueil, ménage et reporting",
-                    "Pricing, welcome, housekeeping and reporting"
-                  )}
+                  label={t("Commission de gestion estimée", "Estimated management fee")}
+                  value={pct(inputs.mgmtPct, isEn, 0)}
+                  note={t("Hypothèse calculée sur les revenus bruts.", "Assumption applied to gross revenue.")}
                 />
                 <CalcFixedRow
-                  label={t("Taxe sur revenus locatifs", "Rental income tax")}
-                  value={`${inputs.taxPct} %`}
-                  tag={t("fixe", "fixed")}
+                  label={t("Taxe locative estimée", "Estimated rental tax")}
+                  value={pct(inputs.taxPct, isEn, 0)}
+                  note={t("Assiette et taux simulés à confirmer.", "Illustrative tax base and rate, subject to confirmation.")}
                 />
               </div>
 
               <CalcSlider
-                label={t("Croissance annuelle des loyers", "Annual rent growth")}
+                label={t("Provision pour renouvellement et rénovation", "Replacement and renovation reserve")}
+                value={inputs.renovationPct}
+                min={0}
+                max={20}
+                step={0.5}
+                suffix={t(" % du CA", "% of revenue")}
+                onChange={set("renovationPct")}
+              />
+              <CalcSlider
+                label={t("Croissance annuelle des tarifs", "Annual rate growth")}
                 value={inputs.growthPct}
                 min={0}
                 max={6}
@@ -102,46 +117,79 @@ export default function InvestmentCalculator() {
                 onChange={set("growthPct")}
               />
               <CalcSlider
-                label={t("Horizon de projection", "Projection horizon")}
-                value={inputs.years}
-                min={5}
-                max={38}
+                label={t("Hausse annuelle des charges d’exploitation", "Annual increase in operating costs")}
+                value={inputs.costGrowthPct}
+                min={0}
+                max={10}
+                step={0.5}
+                suffix=" %"
+                onChange={set("costGrowthPct")}
+              />
+              <label className="block">
+                <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                  {t("Mois du premier versement simulé", "Simulated first payment month")}
+                </span>
+                <input
+                  type="month"
+                  value={inputs.startMonth}
+                  max={LEASEHOLD_END_MONTH}
+                  onChange={(event) => set("startMonth")(event.target.value)}
+                  className="mt-2 w-full rounded-[3px] border border-border bg-background px-3 py-2 text-sm"
+                />
+              </label>
+              <CalcSlider
+                label={t("Horizon locatif souhaité", "Requested rental projection")}
+                value={Math.min(inputs.years, maxYears)}
+                min={Math.min(1, maxYears)}
+                max={maxYears}
+                disabled={maxYears <= 1}
                 suffix={t(" ans", " yrs")}
                 onChange={set("years")}
               />
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {t(
+                  `Le calendrier part d’un début de chantier estimé en ${PHASE3_BUILD_START.fr} et de ${BUILD_DURATION_MONTHS} mois de construction. Pour le calcul, les versements suivent un échéancier indicatif et la location s’arrête au début d’août 2067, sous réserve de la date contractuelle.`,
+                  `The projection assumes construction starts no earlier than ${PHASE3_BUILD_START.en} and takes ${BUILD_DURATION_MONTHS} months. Payments follow an illustrative schedule and rental income ends at the start of August 2067, subject to the contractual expiry date.`
+                )}
+              </p>
             </div>
 
-            <label className="mt-8 flex cursor-pointer items-center justify-between gap-4 border-t border-border pt-6">
-              <span className="text-[12.5px] text-muted-foreground">
-                {t("Inclure l'ameublement (20 000 $)", "Include furnishing ($20,000)")}
-              </span>
-              <input
-                type="checkbox"
-                checked={inputs.includeFurnishing}
-                onChange={(event) =>
-                  setInputs((prev) => ({ ...prev, includeFurnishing: event.target.checked }))
-                }
-                className="h-4 w-4 accent-primary"
-              />
-            </label>
-
-            <p className="mt-4 text-[11.5px] leading-[1.6] text-muted-foreground">
-              {t(
-                "Investissement de référence : 297 000 USD hors mobilier et frais d’acquisition. Modèle illustratif, aucun rendement garanti.",
-                "Reference investment: USD 297,000 excluding furnishing and acquisition costs. Illustrative model, no return guaranteed."
-              )}
-            </p>
+            <div className="mt-6 space-y-5 border-t border-border pt-6">
+              <label className="flex cursor-pointer items-center justify-between gap-4">
+                <span className="text-sm text-muted-foreground">
+                  {t(
+                    `Inclure le mobilier (${usd(inputs.furnishing, isEn)})`,
+                    `Include furnishing (${usd(inputs.furnishing, isEn)})`
+                  )}
+                </span>
+                <input
+                  type="checkbox"
+                  checked={inputs.includeFurnishing}
+                  onChange={(event) => set("includeFurnishing")(event.target.checked)}
+                  className="h-4 w-4 accent-primary"
+                />
+              </label>
+              <label className="block">
+                <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+                  {t("Frais d’acquisition et de notaire (USD)", "Acquisition and notary fees (USD)")}
+                </span>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  step="0.01"
+                  value={inputs.acquisitionFees}
+                  onChange={(event) => set("acquisitionFees")(Math.max(0, event.target.valueAsNumber || 0))}
+                  className="mt-2 w-full rounded-[3px] border border-border bg-background px-3 py-2 text-sm"
+                />
+              </label>
+            </div>
           </div>
 
           <InvestmentResults model={model} inputs={inputs} isEn={isEn} t={t} />
         </div>
 
-        <InvestmentScenarios
-          inputs={inputs}
-          activeOccupancy={inputs.occupancy}
-          isEn={isEn}
-          t={t}
-        />
+        <InvestmentScenarios inputs={inputs} model={model} isEn={isEn} t={t} />
       </div>
     </section>
   );

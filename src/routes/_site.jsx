@@ -1,10 +1,20 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, retainSearchParams } from "@tanstack/react-router";
 import SiteHeader from "@/components/site/SiteHeader";
+import SiteAnalytics from "@/components/site/SiteAnalytics";
 import SiteFooter from "@/components/site/SiteFooter";
 import MobileCtaBar from "@/components/site/MobileCtaBar";
 import { LanguageProvider } from "@/lib/i18n";
 
+import { CAMPAIGN_KEYS } from "@/lib/campaign";
+
 export const Route = createFileRoute("/_site")({
+  validateSearch: (search) => ({
+    ...(search.lang === "fr" && { lang: "fr" }),
+    ...Object.fromEntries(CAMPAIGN_KEYS
+      .filter((key) => typeof search[key] === "string" && search[key].length <= 150)
+      .map((key) => [key, search[key]])),
+  }),
+  search: { middlewares: [retainSearchParams(["lang", ...CAMPAIGN_KEYS])] },
   component: SiteLayout,
 });
 
@@ -17,6 +27,7 @@ function SiteLayout() {
           <Outlet />
         </main>
         <SiteFooter />
+        <SiteAnalytics />
         <MobileCtaBar />
       </div>
     </LanguageProvider>

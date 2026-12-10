@@ -1,34 +1,34 @@
 import { useLang } from "@/lib/i18n";
-import { PHASE3_COUNT, PHASE3_OPTION_COUNT } from "@/lib/villas";
+import { BUILD_DURATION_MONTHS } from "@/lib/paymentSchedule";
+import { PHASE3_AVAILABLE_COUNT, PHASE3_BUILD_START, PHASE3_COUNT, PHASE3_OPTION_COUNT } from "@/lib/villas";
 
 export default function StatBand() {
   const { t } = useLang();
 
   const stats = [
     {
-      value: String(PHASE3_COUNT),
-      label: t(
-        `villas, dont ${PHASE3_OPTION_COUNT} sous option`,
-        `villas, ${PHASE3_OPTION_COUNT} under option`
+      value: String(PHASE3_AVAILABLE_COUNT),
+      label: t("Villas disponibles · phase 3", "Available villas · Phase 3"),
+      note: t(
+        `${PHASE3_OPTION_COUNT} sous option sur ${PHASE3_COUNT} villas`,
+        `${PHASE3_OPTION_COUNT} of ${PHASE3_COUNT} villas under option`
       ),
-      note: t("phase 3", "phase 3"),
     },
     {
       value: t("297 000 $", "$297,000"),
-      label: t("prix fixe", "fixed price"),
+      label: t("Prix d’acquisition", "Purchase price"),
       note: t("Hors mobilier et frais d’acquisition", "Excludes furnishing and acquisition costs"),
     },
-    { value: "18", label: t("mois de construction", "months to build"), note: t("clé en main", "turnkey") },
     {
-      value: t("14,7 %", "14.7%"),
-      label: t("ROI annuel", "annual ROI"),
-      note: t("scénario 90 %", "90% scenario"),
+      value: t(`Environ ${BUILD_DURATION_MONTHS} mois`, `About ${BUILD_DURATION_MONTHS} months`),
+      label: t("Durée de construction estimée", "Estimated construction timeline"),
+      note: t(`Démarrage prévu en ${PHASE3_BUILD_START.fr}`, `Target start in ${PHASE3_BUILD_START.en}`),
     },
   ];
 
   return (
     <section className="border-y border-border bg-card">
-      <div className="container-x grid grid-cols-2 gap-y-8 py-10 sm:py-12 lg:grid-cols-4">
+      <div className="container-x grid gap-6 py-10 sm:grid-cols-3 sm:py-12">
         {stats.map((stat) => (
           <div key={stat.label} className="px-1 lg:border-l lg:border-border lg:px-8 lg:first:border-l-0 lg:first:pl-0">
             <p className="num text-[clamp(2rem,3.4vw,2.9rem)] leading-none">{stat.value}</p>
