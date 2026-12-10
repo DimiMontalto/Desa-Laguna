@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { FileText } from "lucide-react";
+import { CalendarCheck } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { CONTACT, IMG } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
@@ -112,12 +112,12 @@ export default function BayHero() {
           </p>
 
           <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <Link to="/brochure" className="bay-btn bay-btn--coral">
-              <FileText aria-hidden="true" className="h-4 w-4" strokeWidth={1.6} />
-              {t("Demander le dossier investisseur", "Request the investment brochure")}
+            <Link to="/reserver" search={{ type: "visite" }} className="bay-btn bay-btn--coral">
+              <CalendarCheck aria-hidden="true" className="h-4 w-4" strokeWidth={1.6} />
+              {t("Réserver une visite", "Book a Visit")}
             </Link>
-            <a href={CONTACT.whatsappCall} target="_blank" rel="noreferrer" className="bay-btn bay-btn--ghost">
-              {t("Planifier un appel privé", "Schedule a private call")}
+            <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="bay-btn bay-btn--ghost">
+              {t("Nous contacter", "Contact Us")}
             </a>
             <Link
               to="/villas"
