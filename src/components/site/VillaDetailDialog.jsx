@@ -117,7 +117,7 @@ export default function VillaDetailDialog({ villa, positionLabel, open, onOpenCh
             >
               {isSold
                 ? t("Voir les villas disponibles", "See available villas")
-                : t("Réserver cette villa", "Reserve this villa")}
+                : t("Réserver une visite", "Book a Visit")}
             </Link>
           </div>
         </div>
