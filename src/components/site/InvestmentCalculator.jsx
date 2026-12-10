@@ -48,8 +48,8 @@ export default function InvestmentCalculator({ currencyView, currencyControls })
         />
         {currencyControls && <div className="mt-6">{currencyControls}</div>}
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-          <div className="rounded-[12px] border border-border bg-card p-6 sm:p-8">
+        <div className="mt-10 grid min-w-0 gap-6 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div className="min-w-0 rounded-[12px] border border-border bg-card p-4 sm:p-8">
             <h3 className="eyebrow">{t("Vos hypothèses", "Your assumptions")}</h3>
 
             <div className="mt-7 space-y-6">
@@ -77,7 +77,7 @@ export default function InvestmentCalculator({ currencyView, currencyControls })
                     min={MIN_NIGHTLY_RATE}
                     max={MAX_NIGHTLY_RATE}
                     onChange={set("rate")}
-                    className="w-32 shrink-0"
+                    className="w-28 max-w-[45%] shrink-0 sm:w-32"
                   />
                 )}
                 onChange={set("rate")}
