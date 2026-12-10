@@ -29,7 +29,7 @@ export default function BayGallery() {
 
   return (
     <section className="bg-bay-sand pb-[7vh]">
-      <div className="mx-auto w-full max-w-[1680px] px-[4vw]">
+      <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6 pt-[8vh]">
           <div>
             <p className="bay-eyebrow text-bay-lagoon-mid">{t("La villa", "The villa")}</p>
