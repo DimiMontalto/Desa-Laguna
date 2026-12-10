@@ -37,7 +37,7 @@ export default function BayContact() {
 
             <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
               <Link to="/reserver" search={{ type: "visite" }} className="bay-btn bay-btn--coral">
-                {t("Réserver une visite privée", "Book a private viewing")}
+                {t("Réserver une visite", "Book a Visit")}
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
               </Link>
               <a
@@ -47,7 +47,7 @@ export default function BayContact() {
                 className="bay-btn bay-btn--outline"
               >
                 <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
-                {t("Nous contacter", "Contact us")}
+                {t("Nous contacter", "Contact Us")}
               </a>
             </div>
           </div>
