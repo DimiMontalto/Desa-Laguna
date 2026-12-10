@@ -1,0 +1,50 @@
+name: Responsive browser checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/responsive-smoke.cjs'
+      - '.github/workflows/responsive.yml'
+      - 'package-lock.json'
+      - 'tailwind.config.js'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: responsive-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Install isolated browser test tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/responsive" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/responsive/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Start local preview and check public layouts
+        run: |
+          npm run dev -- --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/desa-responsive.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 2
+          done
+          if ! curl -fsS http://127.0.0.1:4173/ >/dev/null; then
+            cat "$RUNNER_TEMP/desa-responsive.log"
+            exit 1
+          fi
+          NODE_PATH="$RUNNER_TEMP/responsive/node_modules" node scripts/responsive-smoke.cjs
