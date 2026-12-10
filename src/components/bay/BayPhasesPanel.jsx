@@ -30,7 +30,7 @@ export default function BayPhasesPanel() {
   ];
 
   return (
-    <div className="mt-10 grid gap-9 rounded-[14px] bg-bay-lagoon p-7 text-bay-sand sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:p-14">
+    <div className="mt-10 grid gap-9 rounded-[14px] bg-bay-lagoon p-4 text-bay-sand sm:p-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10 lg:p-10">
       <div>
         <h3 className="bay-display text-[clamp(2rem,3vw,3rem)]">
           {t(`${ESTATE_VILLA_COUNT} villas en trois phases`, `${ESTATE_VILLA_COUNT} villas across three phases`)}
