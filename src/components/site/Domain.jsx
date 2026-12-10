@@ -2,15 +2,16 @@ import { Image } from "@/components/ui/image";
 import { IMG } from "@/lib/images";
 import SectionHead from "@/components/site/SectionHead";
 import { useLang } from "@/lib/i18n";
+import { ESTATE_VILLA_COUNT } from "@/lib/villas";
 
 export default function Domain() {
   const { t } = useLang();
 
   const facts = [
-    { label: t("Plage", "Beach"), value: t("1 min à pied", "1 min walk") },
+    { label: t("Plage", "Beach"), value: t("À pied", "On foot") },
     { label: "Bali", value: "30 min" },
-    { label: t("Villas", "Villas"), value: "11" },
-    { label: "Leasehold", value: "2067" },
+    { label: t("Villas, trois phases", "Villas, three phases"), value: ESTATE_VILLA_COUNT },
+    { label: t("Échéance indicative du bail", "Proposed leasehold expiry"), value: "2067" },
   ];
 
   return (

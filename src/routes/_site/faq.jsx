@@ -7,23 +7,10 @@ import { FAQ_SECTIONS, FAQ_TOTAL } from "@/lib/faq";
 import { CONTACT } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
 
+import { pageHead } from "@/lib/seo";
+
 export const Route = createFileRoute("/_site/faq")({
-  head: () => ({
-    meta: [
-      { title: "FAQ — Desa Laguna, Nusa Lembongan" },
-      {
-        name: "description",
-        content:
-          "Soixante questions sur Desa Laguna : le projet, le leasehold, le prix de USD 297 000, la sécurisation des paiements, la construction en 18 mois, les équipements, la gestion locative Stay et les revenus locatifs.",
-      },
-      { property: "og:title", content: "FAQ — Desa Laguna" },
-      {
-        property: "og:description",
-        content: "Le projet, le cadre juridique, le prix, la construction, les équipements, la location et la fiscalité.",
-      },
-      { property: "og:type", content: "website" },
-    ],
-  }),
+  head: ({ match }) => pageHead("/faq", match.search.lang),
   component: FaqPage,
 });
 

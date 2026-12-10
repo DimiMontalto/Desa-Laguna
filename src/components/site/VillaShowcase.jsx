@@ -12,14 +12,13 @@ export default function VillaShowcase() {
     { label: t("Piscine", "Pool"), value: t("Privée", "Private") },
     { label: t("Surface", "Built area"), value: "150–200 m²" },
     { label: t("Terrain", "Land"), value: t("1,5–2 ares", "1.5–2 ares") },
-    { label: t("Capacité", "Capacity"), value: t("Jusqu'à 10 hôtes", "Up to 10 guests") },
     { label: t("Formule", "Format"), value: "Base-build / turnkey" },
     { label: t("Livraison", "Delivery"), value: t("18 mois", "18 months") },
   ];
 
   const highlights = [
     t(
-      "Séjour généreux et cuisine ouverte au rez-de-chaussée, prolongés par la terrasse et le bassin.",
+      "Séjour généreux et cuisine ouverte au rez-de-chaussée, prolongés par la terrasse et la piscine.",
       "A generous living room and open kitchen on the ground floor, extended by the terrace and the pool."
     ),
     t(
@@ -45,7 +44,7 @@ export default function VillaShowcase() {
               <Image
                 src={IMG.exterior}
                 alt={t(
-                  "Villa phase 3 de Desa Laguna, bassin privé et façade en teck",
+                  "Villa phase 3 de Desa Laguna, piscine privée et façade en teck",
                   "Phase 3 villa at Desa Laguna, private pool and teak façade"
                 )}
                 className="h-full w-full object-cover"
@@ -79,7 +78,7 @@ export default function VillaShowcase() {
             <p className="eyebrow">{t("La villa · Phase 3", "The villa · Phase 3")}</p>
             <h2 className="h2 mt-4">
               {t(
-                "Deux chambres. Un bassin privé. L'île devant soi.",
+                "Deux chambres. Une piscine privée. L'île devant soi.",
                 "Two bedrooms. A private pool. The island in front of you."
               )}
             </h2>

@@ -1,10 +1,23 @@
-import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
+import { HeadContent, Outlet, Scripts, createRootRoute, useRouterState } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
 import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "@/index.css?url";
 
+const getAnalyticsSettings = createServerFn({ method: "GET" }).handler(async () => {
+  const { env } = await import("cloudflare:workers");
+  const ga4 = typeof env.DESA_LAGUNA_GA4_ID === "string" ? env.DESA_LAGUNA_GA4_ID.trim() : "";
+  const meta = typeof env.DESA_LAGUNA_META_PIXEL_ID === "string" ? env.DESA_LAGUNA_META_PIXEL_ID.trim() : "";
+
+  return {
+    ga4: /^G-[A-Z0-9]+$/.test(ga4) ? ga4 : null,
+    meta: /^\d+$/.test(meta) ? meta : null,
+  };
+});
+
 export const Route = createRootRoute({
+  loader: () => getAnalyticsSettings(),
   // Per-page <title>/meta come from each route's head(); this is the shared base.
   head: () => ({
     meta: [
@@ -41,8 +54,10 @@ function RootComponent() {
 
 // The document. There is no index.html: the server renders <html> from here.
 function RootDocument({ children }) {
+  const lang = useRouterState({ select: (state) => state.location.search.lang === "fr" ? "fr" : "en" });
+
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <HeadContent />
       </head>

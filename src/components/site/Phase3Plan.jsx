@@ -28,7 +28,7 @@ export default function Phase3Plan({ t, selected, onSelect }) {
             src={IMG.phase3Plan}
             fittingType="fill"
             alt={t(
-              "Plan de la phase 3 : cinq villas numérotées de 11 à 15, bassins privés et accès plage",
+              "Plan de la phase 3 : cinq villas numérotées de 11 à 15, piscines privées et accès plage",
               "Phase 3 plan: five villas numbered 11 to 15, private pools and beach access"
             )}
             className="block h-auto w-full"

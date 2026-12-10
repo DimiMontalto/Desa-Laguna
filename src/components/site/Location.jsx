@@ -17,7 +17,7 @@ export default function Location() {
   const { t } = useLang();
 
   const facts = [
-    { num: "30", unit: "m", label: t("plage de Mushroom Bay", "Mushroom Bay beach") },
+    { num: t("À pied", "On foot"), label: t("plage de Mushroom Bay", "Mushroom Bay beach") },
     { num: "30", unit: "min", label: t("depuis Bali (Sanur)", "from Bali (Sanur)") },
     { num: "24", unit: "h", label: t("sécurité du domaine", "estate security") },
   ];
@@ -40,8 +40,8 @@ export default function Location() {
           <div className="mt-9 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
             <p className="max-w-[470px] text-[16.5px] leading-[1.72] text-primary-foreground/75">
               {t(
-                "Trente minutes de bateau depuis Sanur, puis deux minutes à pied depuis le débarcadère. Le domaine s'ouvre sur la baie, entre les restaurants de plage et les départs de plongée.",
-                "Thirty minutes by boat from Sanur, then a two-minute walk from the landing point. The estate opens onto the bay, between the beach restaurants and the dive departures."
+                "Comptez environ trente minutes de bateau depuis Sanur. Depuis le domaine, la plage de Mushroom Bay, ses restaurants et les départs de plongée sont accessibles à pied.",
+                "Allow around thirty minutes by boat from Sanur. Mushroom Bay beach, its restaurants and dive departures are within walking distance of the estate."
               )}
             </p>
 

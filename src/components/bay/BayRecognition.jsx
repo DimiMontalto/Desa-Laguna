@@ -8,16 +8,6 @@ export default function BayRecognition() {
 
   const mentions = [
     {
-      source: "Tripadvisor",
-      metric: t("N°3 des 12 activités", "No. 3 of 12 things to do"),
-      quote: t(
-        "« Le sable y est plus doux qu'ailleurs à Bali. La baignade est excellente, l'eau cristalline. »",
-        "\u201cThe sand at Mushroom Beach tends to be softer. The swimming is great, crystal clear water.\u201d"
-      ),
-      detail: t("480 avis voyageurs · note 3,7/5", "480 traveller reviews · 3.7/5 rating"),
-      href: "https://www.tripadvisor.com/Attraction_Review-g1137831-d12793369-Reviews-Mushroom_Beach-Nusa_Lembongan_Bali.html",
-    },
-    {
       source: "Lonely Planet",
       metric: t("Baie remarquable", "Notable bay"),
       quote: t(
@@ -135,7 +125,7 @@ export default function BayRecognition() {
         <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {photos.map((photo) => (
             <figure key={photo.src} className="overflow-hidden bg-bay-sand">
-              <Image src={photo.src} alt={photo.alt} className="aspect-[4/3] w-full object-cover" />
+              <Image src={photo.src} alt={photo.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
             </figure>
           ))}
         </div>

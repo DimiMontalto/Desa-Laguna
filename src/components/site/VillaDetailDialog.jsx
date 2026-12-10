@@ -48,7 +48,7 @@ export default function VillaDetailDialog({ villa, positionLabel, open, onOpenCh
             <Image
               src={IMG.exterior}
               fittingType="fill"
-              alt={t("Villa de la phase 3 et son bassin privé", "Phase 3 villa and its private pool")}
+              alt={t("Villa de la phase 3 et sa piscine privée", "Phase 3 villa and its private pool")}
               className="h-full min-h-[440px] w-full object-cover"
             />
           </div>
@@ -74,8 +74,8 @@ export default function VillaDetailDialog({ villa, positionLabel, open, onOpenCh
 
             <DialogDescription className="mt-5 text-[14.5px] leading-[1.75] text-muted-foreground">
               {t(
-                "Deux chambres en suite, bassin privé, jardin clos et accès réservé aux espaces communs du domaine. Même plan, mêmes matériaux, même équipe que les villas déjà livrées en phases 1 et 2.",
-                "Two en-suite bedrooms, a private pool, an enclosed garden and reserved access to the estate's shared spaces. Same plan, same materials, same team as the villas already delivered in phases 1 and 2."
+                "Deux chambres en suite, piscine privée, jardin clos et accès aux espaces partagés du domaine. Une villa livrée en phase 1 peut être visitée sur rendez-vous.",
+                "Two en-suite bedrooms, a private pool, an enclosed garden and access to the estate’s shared spaces. A completed Phase 1 villa can be viewed by appointment."
               )}
             </DialogDescription>
 

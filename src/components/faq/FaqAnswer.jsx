@@ -39,11 +39,11 @@ export default function FaqAnswer({ item, isEn }) {
       {item.yields && (
         <div className="mt-5 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-3">
           {item.yields.map((row) => (
-            <div key={row.occ} className="bg-background p-5">
+            <div key={row.occupancy} className="bg-background p-5">
               <p className="text-[9.5px] uppercase tracking-[0.22em] text-muted-foreground">
-                {row.occ} {isEn ? "occupancy" : "d'occupation"}
+                {isEn ? `${row.occupancy}% occupancy` : `${row.occupancy} % d’occupation`}
               </p>
-              <p className="num mt-2 text-[22px] leading-none text-foreground">{row.value}</p>
+              <p className="num mt-2 text-[22px] leading-none text-foreground">{isEn ? row.valueEn : row.valueFr}</p>
               <p className="mt-2 text-[11.5px] leading-[1.5] text-muted-foreground">
                 {isEn ? row.labelEn : row.labelFr}
               </p>

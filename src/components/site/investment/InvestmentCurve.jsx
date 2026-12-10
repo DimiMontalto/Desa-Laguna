@@ -1,3 +1,4 @@
+import { useId } from "react";
 import {
   Area,
   AreaChart,
@@ -8,15 +9,18 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { money } from "@/lib/roi";
+import { formatYears } from "@/lib/roi";
 
-export default function InvestmentCurve({ series, invested, isEn, t }) {
+export default function InvestmentCurve({ series, isEn, t, currencyView }) {
+  const gradientId = useId();
+  const compact = new Intl.NumberFormat(currencyView.locale, { notation: "compact", maximumFractionDigits: 1 });
+
   return (
     <div className="h-[260px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={series} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <defs>
-            <linearGradient id="dlCumulative" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={0.26} />
               <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.02} />
             </linearGradient>
@@ -24,16 +28,20 @@ export default function InvestmentCurve({ series, invested, isEn, t }) {
           <CartesianGrid stroke="hsl(var(--border))" vertical={false} />
           <XAxis
             dataKey="year"
+            type="number"
+            domain={[0, "dataMax"]}
+            tickCount={6}
             tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
+            domain={[(min) => Math.min(min, 0), (max) => Math.max(max, 0)]}
             tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
             tickLine={false}
             axisLine={false}
-            width={58}
-            tickFormatter={(value) => `${Math.round(value / 1000)}k`}
+            width={52}
+            tickFormatter={(balance) => compact.format(currencyView.toDisplay(balance))}
           />
           <Tooltip
             contentStyle={{
@@ -43,21 +51,16 @@ export default function InvestmentCurve({ series, invested, isEn, t }) {
               fontSize: 12,
               color: "hsl(var(--popover-foreground))",
             }}
-            formatter={(value) => [`${money(value, isEn)} $`, t("Revenus nets cumulés", "Cumulative net income")]}
-            labelFormatter={(value) => `${t("Année", "Year")} ${value}`}
+            formatter={(balance) => [currencyView.format(balance), t("Solde cumulé", "Cumulative balance")]}
+            labelFormatter={(value) => formatYears(value, isEn)}
           />
-          <ReferenceLine
-            y={invested}
-            stroke="hsl(var(--muted-foreground))"
-            strokeDasharray="4 4"
-            strokeWidth={1}
-          />
+          <ReferenceLine y={0} stroke="hsl(var(--muted-foreground))" strokeDasharray="4 4" />
           <Area
-            type="monotone"
-            dataKey="cumulative"
+            type="linear"
+            dataKey="balance"
             stroke="hsl(var(--primary))"
             strokeWidth={2}
-            fill="url(#dlCumulative)"
+            fill={`url(#${gradientId})`}
           />
         </AreaChart>
       </ResponsiveContainer>

@@ -13,7 +13,7 @@ export default function BayGallery() {
     {
       src: IMG.exterior,
       alt: t(
-        "Villa de la phase 3 à Desa Laguna et son bassin privé au crépuscule",
+        "Villa de la phase 3 à Desa Laguna et sa piscine privée au crépuscule",
         "A phase 3 villa at Desa Laguna and its private pool at dusk"
       ),
     },
@@ -40,7 +40,7 @@ export default function BayGallery() {
                 </>
               ) : (
                 <>
-                  Deux chambres, un bassin privé, un jardin <em className="italic">clos</em>.
+                  Deux chambres, une piscine privée, un jardin <em className="italic">clos</em>.
                 </>
               )}
             </h2>

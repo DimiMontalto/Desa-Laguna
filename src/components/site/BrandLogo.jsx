@@ -1,14 +1,11 @@
 import { IMG } from "@/lib/images";
 
-// Le fichier source contient la signature « Premium Island Opportunity » sous
-// le nom : on ne garde que la marque (icône + DESA + LAGUNA) en coupant le bas.
-const CROP_RATIO = "635 / 882";
-
-export default function BrandLogo({ className = "", alt = "Desa Laguna" }) {
+// The compact crop ends below the wordmark, before the tagline in the source image.
+export default function BrandLogo({ className = "", alt = "Desa Laguna", compact = false }) {
   return (
     <span
       className={`block shrink-0 overflow-hidden ${className}`}
-      style={{ aspectRatio: CROP_RATIO }}
+      style={{ aspectRatio: compact ? "635 / 800" : "635 / 882" }}
     >
       <img src={IMG.logo} alt={alt} className="block h-auto w-full" />
     </span>

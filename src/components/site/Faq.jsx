@@ -1,6 +1,8 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import SectionHead from "@/components/site/SectionHead";
 import { useLang } from "@/lib/i18n";
+import { BUILD_DURATION_MONTHS } from "@/lib/paymentSchedule";
+import { COMPLIMENTARY_STAY, PHASE3_BUILD_START, RENTAL_MANAGEMENT_TERMS } from "@/lib/villas";
 
 export default function Faq() {
   const { t } = useLang();
@@ -22,10 +24,7 @@ export default function Faq() {
     },
     {
       q: t("Puis-je louer ma villa ?", "Can I rent out my villa?"),
-      a: t(
-        "Oui, en courte comme en longue durée. Notre partenaire Stay prend en charge la commercialisation, l'accueil, le ménage et le reporting pour une commission de 15 %.",
-        "Yes, for short or long stays. Our partner Stay handles marketing, guest welcome, housekeeping and reporting for a 15% commission."
-      ),
+      a: t(RENTAL_MANAGEMENT_TERMS.fr, RENTAL_MANAGEMENT_TERMS.en),
     },
     {
       q: t(
@@ -40,22 +39,22 @@ export default function Faq() {
     {
       q: t("Quelle est la durée du bail ?", "How long is the lease?"),
       a: t(
-        "Le leasehold est sécurisé jusqu'en août 2067. Les droits, obligations et conditions de revente sont encadrés par un acte notarié et le droit indonésien applicable.",
-        "The leasehold is secured until August 2067. Rights, obligations and resale conditions are set out in a notarial deed under applicable Indonesian law."
+        "Le bail prévu court jusqu’en août 2067, à confirmer dans l’acte notarié définitif.",
+        "The proposed leasehold runs through August 2067, subject to confirmation in the final notarised agreement."
       ),
     },
     {
       q: t("Quand la villa est-elle livrée ?", "When is the villa delivered?"),
       a: t(
-        "Comptez dix-huit mois à partir du démarrage du chantier, découpés en six jalons contrôlés. Les paiements suivent l'avancement réel des travaux.",
-        "Allow eighteen months from the start of construction, split into six inspected milestones. Payments follow the real progress of the works."
+        `Le début du chantier est prévu en ${PHASE3_BUILD_START.fr}, sous réserve des conditions du projet. La construction devrait durer environ ${BUILD_DURATION_MONTHS} mois à compter du démarrage effectif.`,
+        `Construction is expected to start in ${PHASE3_BUILD_START.en}, subject to project conditions, and to take about ${BUILD_DURATION_MONTHS} months from the actual start date.`
       ),
     },
     {
       q: t("Puis-je séjourner pendant la construction ?", "Can I stay during construction?"),
       a: t(
-        "Oui. 8 jours de séjour vous sont offerts dans une villa du domaine pendant la construction, à prendre en une ou deux fois, selon disponibilité.",
-        "Yes. 8 days are offered in an estate villa during construction, taken in one or two stays, subject to availability."
+        `${COMPLIMENTARY_STAY.nights} nuits offertes. ${COMPLIMENTARY_STAY.fr}`,
+        `${COMPLIMENTARY_STAY.nights} complimentary nights. ${COMPLIMENTARY_STAY.en}`
       ),
     },
   ];

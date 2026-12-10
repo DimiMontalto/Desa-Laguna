@@ -34,8 +34,8 @@ export default function ComplexPlan() {
           eyebrow={t("Le plan du domaine", "The estate plan")}
           title={t("Quinze villas. Une seule adresse.", "Fifteen villas. One address.")}
           intro={t(
-            "Les quinze parcelles, les deux accès plage et le cœur du domaine, du padel au lounge. Survolez une villa de la phase 3 pour la découvrir, cliquez pour ouvrir son dossier.",
-            "The fifteen plots, the two beach accesses and the heart of the estate, from the padel court to the lounge. Hover a phase 3 villa to discover it, click to open its file."
+            "Ce plan schématique présente les phases 1 et 3, les accès plage et les espaces partagés. Sélectionnez une villa de la phase 3 pour consulter sa fiche.",
+            "This schematic shows Phases 1 and 3, beach access and shared spaces. Select a Phase 3 villa to view its details."
           )}
         />
 

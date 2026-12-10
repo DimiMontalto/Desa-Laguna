@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import Hero from "@/components/site/Hero";
 import StatBand from "@/components/site/StatBand";
 import EditorialBand from "@/components/site/EditorialBand";
@@ -6,38 +6,18 @@ import Domain from "@/components/site/Domain";
 import Location from "@/components/site/Location";
 import VillaShowcase from "@/components/site/VillaShowcase";
 import VillaPlans from "@/components/site/VillaPlans";
-import Units from "@/components/site/Units";
-import MasterPlan from "@/components/site/MasterPlan";
-import Investment from "@/components/site/Investment";
-import InvestmentCalculator from "@/components/site/InvestmentCalculator";
-import PaymentPlan from "@/components/site/PaymentPlan";
 import ComplimentaryNights from "@/components/site/ComplimentaryNights";
 import Amenities from "@/components/site/Amenities";
 import Gallery from "@/components/site/Gallery";
 import Partners from "@/components/site/Partners";
-import Faq from "@/components/site/Faq";
 import ContactCta from "@/components/site/ContactCta";
 import NextSteps from "@/components/site/NextSteps";
 import { useLang } from "@/lib/i18n";
 
+import { pageHead } from "@/lib/seo";
+
 export const Route = createFileRoute("/_site/villas")({
-  head: () => ({
-    meta: [
-      { title: "Desa Laguna — Acheter une villa de la phase 3, Nusa Lembongan" },
-      {
-        name: "description",
-        content:
-          "Découvrez les villas de la phase 3 de Desa Laguna à Mushroom Bay, Nusa Lembongan. Deux chambres et bassin privé. Prix de 297 000 USD hors mobilier et frais d’acquisition. Consultez le plan et les disponibilités.",
-      },
-      { property: "og:title", content: "Desa Laguna — Cinq villas neuves, phase 3" },
-      {
-        property: "og:description",
-        content:
-          "La nouvelle collection de Desa Laguna : 5 villas listées pour la phase 3, 2 chambres avec piscine privée à 1 minute à pied de la plage par un chemin privé. Prix de 297 000 USD hors mobilier et frais d’acquisition. Construction prévue en 18 mois.",
-      },
-      { property: "og:type", content: "website" },
-    ],
-  }),
+  head: ({ match }) => pageHead("/villas", match.search.lang),
   component: VillasPage,
 });
 
@@ -51,18 +31,31 @@ function VillasPage() {
       <EditorialBand />
       <VillaShowcase />
       <VillaPlans />
-      <Units />
-      <MasterPlan />
+      <section id="parcelles" className="scroll-mt-32 border-y border-border bg-card py-10 sm:py-14">
+        <span id="plan" className="scroll-mt-32" />
+        <div className="container-x flex flex-wrap items-center justify-between gap-4">
+          <h2 className="h3">{t("Plans et disponibilité des villas", "Villa plans and availability")}</h2>
+          <Link to="/availability" className="inline-flex min-h-11 items-center rounded-sm bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-foreground">
+            {t("Consulter les disponibilités", "Check availability")}
+          </Link>
+        </div>
+      </section>
       <Domain />
       <Location />
-      <Investment />
-      <InvestmentCalculator />
-      <PaymentPlan />
+      <section id="investissement" className="scroll-mt-32 border-y border-border bg-card py-10 sm:py-14">
+        <span id="simulateur" className="scroll-mt-32" />
+        <span id="achat" className="scroll-mt-32" />
+        <div className="container-x flex flex-wrap items-center justify-between gap-4">
+          <h2 className="h3">{t("Prix et rendement locatif", "Pricing and rental returns")}</h2>
+          <Link to="/investment" className="inline-flex min-h-11 items-center rounded-sm bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-foreground">
+            {t("Étudier l’investissement", "Explore the investment")}
+          </Link>
+        </div>
+      </section>
       <ComplimentaryNights />
       <Amenities />
       <Gallery />
       <Partners />
-      <Faq />
       <NextSteps
         eyebrow={t("Continuer", "Continue")}
         title={t("Le plan, le complexe, la visite.", "The plan, the complex, the viewing.")}
@@ -75,7 +68,7 @@ function VillasPage() {
               "Click a villa on the plan: name, price and availability."
             ),
             cta: t("Ouvrir le plan", "Open the plan"),
-            to: "/villas",
+            to: "/availability",
             hash: "plan",
           },
           {
