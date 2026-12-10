@@ -42,9 +42,9 @@ export default function VillaDetailDialog({ villa, positionLabel, open, onOpenCh
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[920px] gap-0 overflow-hidden border-border bg-background p-0">
-        <div className="grid sm:grid-cols-[0.95fr_1.05fr]">
-          <div className="relative hidden sm:block">
+      <DialogContent className="w-[calc(100%-24px)] max-w-[920px] gap-0 overflow-hidden border-border bg-background p-0">
+        <div className="grid md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+          <div className="relative hidden md:block">
             <Image
               src={IMG.exterior}
               fittingType="fill"
@@ -53,7 +53,7 @@ export default function VillaDetailDialog({ villa, positionLabel, open, onOpenCh
             />
           </div>
 
-          <div className="max-h-[85vh] overflow-y-auto p-7 pt-12 sm:p-9">
+          <div className="min-w-0 max-h-[85dvh] overflow-y-auto p-5 pt-12 sm:p-9">
             <p className="eyebrow">
               {t("Villa", "Villa")} {villa.n} · Phase 3
             </p>
@@ -88,7 +88,7 @@ export default function VillaDetailDialog({ villa, positionLabel, open, onOpenCh
               ))}
             </dl>
 
-            <div className="mt-5 flex items-end justify-between gap-4 border-t border-border pt-5">
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-2 border-t border-border pt-5">
               <div>
                 <p className="text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
                   {t("Prix fixe", "Fixed price")}
@@ -97,7 +97,7 @@ export default function VillaDetailDialog({ villa, positionLabel, open, onOpenCh
                   {isEn ? "USD 297,000" : "USD 297 000"}
                 </p>
               </div>
-              <p className="text-right text-[11px] leading-[1.5] text-muted-foreground">
+              <p className="text-[11px] sm:text-right leading-[1.5] text-muted-foreground">
                 {t("Hors mobilier et frais d’acquisition", "Excludes furnishing and acquisition costs")}
               </p>
             </div>
