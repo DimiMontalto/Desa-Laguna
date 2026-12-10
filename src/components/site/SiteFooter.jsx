@@ -7,7 +7,7 @@ import { LEGAL_DOCUMENTS, legalLanguage, legalLanguageSearch } from "@/lib/legal
 
 const legalLabels = { en: "Legal documents", fr: "Documents juridiques", id: "Dokumen hukum" };
 const legalPaths = ["/terms-and-conditions", "/privacy", "/cookie-policy", "/legal-notice"];
-const footerLink = "inline-flex min-h-8 items-center text-sm text-bay-sand/90 decoration-bay-sand/50 underline-offset-4 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground";
+const footerLink = "inline-flex min-h-8 max-w-full items-center break-words text-sm text-bay-sand/90 decoration-bay-sand/50 underline-offset-4 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground";
 const footerTitle = "font-ui text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground";
 
 export default function SiteFooter() {
@@ -50,7 +50,7 @@ export default function SiteFooter() {
 
           <nav aria-labelledby="footer-discover" className="min-w-0 lg:order-1">
             <h2 id="footer-discover" className={footerTitle}>{t("Découvrir", "Discover")}</h2>
-            <ul className="mt-3 grid grid-flow-col grid-cols-2 grid-rows-5 items-center gap-x-5">
+            <ul className="mt-3 grid grid-flow-col grid-cols-2 grid-rows-5 items-center gap-x-3 sm:gap-x-5">
               {discoveryLinks.map(({ to, hash, label }) => (
                 <li key={hash ?? to}>
                   <Link to={to} hash={hash} className={footerLink}>{label}</Link>
@@ -81,7 +81,7 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <a href={`mailto:${CONTACT.email}`} className={footerLink}>{CONTACT.email}</a>
+                <a href={`mailto:${CONTACT.email}`} className={`${footerLink} [overflow-wrap:anywhere]`}>{CONTACT.email}</a>
               </li>
             </ul>
           </section>
