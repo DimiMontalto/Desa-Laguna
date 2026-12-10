@@ -20,10 +20,10 @@ export const Route = createFileRoute("/_site")({
 function SiteLayout() {
   return (
     <LanguageProvider>
-      <div className="flex min-h-screen flex-col bg-background pb-[60px] sm:pb-0">
+      <div className="flex min-h-screen flex-col bg-background pb-[calc(65px+env(safe-area-inset-bottom))] sm:pb-0">
         <div id="page-top" tabIndex={-1} className="focus:outline-none" />
         <SiteHeader />
-        <main className="flex-1 overflow-x-hidden">
+        <main className="min-w-0 flex-1">
           <Outlet />
         </main>
         <SiteFooter />
