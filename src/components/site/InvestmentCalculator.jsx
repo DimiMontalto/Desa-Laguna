@@ -103,8 +103,8 @@ export default function InvestmentCalculator({ currencyView, currencyControls })
                   label={t("Charges d’exploitation annuelles", "Annual operating costs")}
                   value={display.format(model.opex)}
                   note={t(
-                    `${display.format(inputs.opex)} à ${pct(OPEX_REF_OCCUPANCY, isEn, 0)} d’occupation. ${pct(inputs.opexVariablePct, isEn, 0)} des charges varient avec l’occupation.`,
-                    `${display.format(inputs.opex)} at ${pct(OPEX_REF_OCCUPANCY, isEn, 0)} occupancy. ${pct(inputs.opexVariablePct, isEn, 0)} of costs vary with occupancy.`
+                    `Base : ${display.format(inputs.opex)} à ${pct(OPEX_REF_OCCUPANCY, isEn, 0)} d’occupation. ${pct(100 - inputs.opexVariablePct, isEn, 0)} de charges fixes, ${pct(inputs.opexVariablePct, isEn, 0)} de charges variables (ménage, eau, électricité et consommables). Montant ajusté automatiquement à votre taux d’occupation de ${pct(inputs.occupancy, isEn, 0)}.`,
+                    `Baseline: ${display.format(inputs.opex)} at ${pct(OPEX_REF_OCCUPANCY, isEn, 0)} occupancy. ${pct(100 - inputs.opexVariablePct, isEn, 0)} fixed costs, ${pct(inputs.opexVariablePct, isEn, 0)} variable costs (housekeeping, water, electricity and supplies). Automatically adjusted to your ${pct(inputs.occupancy, isEn, 0)} occupancy rate.`
                   )}
                 />
                 <CalcFixedRow
