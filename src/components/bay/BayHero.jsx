@@ -83,7 +83,6 @@ export default function BayHero() {
       <div className="relative mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-between gap-12 px-[4vw] pb-8 pt-8 sm:pb-10">
         <div className="flex items-start justify-between gap-6">
           <p className="bay-eyebrow text-bay-sand/85">Mushroom Bay · Nusa Lembongan</p>
-          <p className="bay-coord hidden text-bay-sand/70 sm:block">8°40′ S · 115°27′ E</p>
         </div>
 
         <div className="max-w-[54rem]">
