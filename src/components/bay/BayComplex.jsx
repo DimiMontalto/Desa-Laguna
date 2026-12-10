@@ -55,8 +55,8 @@ export default function BayComplex() {
 
   return (
     <section className="bg-bay-lagoon py-[16vh] text-bay-sand">
-      <div className="mx-auto w-full max-w-[1680px] px-[4vw]">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+      <div className="container-x">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
           <div className="lg:col-span-7">
             <p className="bay-eyebrow text-bay-sand/60">{t("Le complexe", "The complex")}</p>
             <h2 className="bay-h2 mt-5 text-bay-sand">
