@@ -55,7 +55,7 @@ export default function Phase1Performance() {
             search={{ type: "visite" }}
             className="mt-6 inline-flex border-b border-primary/45 pb-1 text-sm font-medium text-primary hover:border-primary"
           >
-            {t("Visiter une villa livrée", "View a completed villa")}
+            {t("Réserver une visite", "Book a Visit")}
           </Link>
         </div>
         <figure>
