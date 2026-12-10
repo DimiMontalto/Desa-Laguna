@@ -104,7 +104,7 @@ export default function Location() {
             search={{ type: "visite" }}
             className="inline-flex h-[54px] w-full items-center justify-center rounded-[3px] bg-secondary px-8 text-[11.5px] font-medium uppercase tracking-[0.22em] text-primary transition-colors hover:bg-secondary/85 sm:w-fit"
           >
-            {t("Réserver une visite", "Book a viewing")}
+            {t("Réserver une visite", "Book a Visit")}
           </Link>
         </div>
       </div>
