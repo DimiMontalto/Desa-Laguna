@@ -1,10 +1,16 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import BrandLogo from "@/components/site/BrandLogo";
 import { CONTACT } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
+import { LEGAL_DOCUMENTS, legalLanguage, legalLanguageSearch } from "@/lib/legal-documents";
+
+const legalLabels = { en: "Legal documents", fr: "Documents juridiques", id: "Dokumen hukum" };
 
 export default function SiteFooter() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const documentLanguage = useRouterState({
+    select: ({ location }) => LEGAL_DOCUMENTS[location.pathname] ? legalLanguage(location.search) : lang,
+  });
 
   return (
     <footer className="border-t border-border bg-card">
@@ -98,11 +104,6 @@ export default function SiteFooter() {
                   {t("Demander le dossier investisseur", "Request the investment brochure")}
                 </Link>
               </li>
-              <li>
-                <Link to="/privacy" className="text-foreground/80 hover:text-primary">
-                  {t("Confidentialité", "Privacy")}
-                </Link>
-              </li>
               <li className="text-muted-foreground">
                 {t("Nusa Lembongan, Bali, Indonésie", "Nusa Lembongan, Bali, Indonesia")}
               </li>
@@ -111,7 +112,23 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-12 border-t border-border pt-6">
-          <p className="text-[11px] leading-relaxed text-muted-foreground">
+          <nav
+            aria-label={legalLabels[documentLanguage]}
+            lang={documentLanguage}
+            className="flex flex-wrap gap-x-6 gap-y-2 text-sm"
+          >
+            {Object.entries(LEGAL_DOCUMENTS).map(([path, { labels }]) => (
+              <Link
+                key={path}
+                to={path}
+                search={legalLanguageSearch(documentLanguage)}
+                className="inline-flex min-h-10 items-center text-foreground/80 underline underline-offset-4 hover:text-primary"
+              >
+                {labels[documentLanguage]}
+              </Link>
+            ))}
+          </nav>
+          <p className="mt-5 text-[11px] leading-relaxed text-muted-foreground">
             {t(
               "Desa Laguna — Nusa Lembongan, Bali. Les projections de rendement sont illustratives et non contractuelles ; elles dépendent de l'occupation, des tarifs et des charges d'exploitation réelles. L’échéance du bail indiquée est août 2067, sous réserve de l’acte définitif.",
               "Desa Laguna — Nusa Lembongan, Bali. Return projections are illustrative and non-binding; they depend on actual occupancy, rates and operating costs. The stated lease end is August 2067, subject to the final agreement."

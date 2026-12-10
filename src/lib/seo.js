@@ -1,3 +1,5 @@
+import { LEGAL_DOCUMENTS, LEGAL_LANGUAGES } from "./legal-documents";
+
 export const SITE_ORIGIN = "https://desa-laguna.com";
 
 const pages = {
@@ -45,21 +47,27 @@ const pages = {
     fr: ["Acheter une villa à Bali depuis l’Australie | Desa Laguna", "Découvrez les villas de Desa Laguna à Nusa Lembongan, les prix indicatifs en AUD et les scénarios locatifs."],
     en: ["Bali villa investment for Australians | Desa Laguna", "Explore private pool villas in Nusa Lembongan, indicative AUD pricing and rental scenarios for Australian buyers."],
   },
-  "/privacy": {
-    fr: ["Confidentialité et préférences | Desa Laguna", "Consultez les informations relatives aux données des formulaires et aux préférences de mesure sur Desa Laguna."],
-    en: ["Privacy and preferences | Desa Laguna", "Read about enquiry form data and analytics preferences on the Desa Laguna website."],
-  },
 };
 
 export function pageUrl(path, lang) {
-  return `${SITE_ORIGIN}${path}${lang === "fr" ? "?lang=fr" : ""}`;
+  const languageParam = lang === "fr" ? "?lang=fr" : lang === "id" && LEGAL_DOCUMENTS[path] ? "?docLang=id" : "";
+  return `${SITE_ORIGIN}${path}${languageParam}`;
 }
 
-export const indexablePaths = Object.keys(pages);
+export const indexablePaths = [...Object.keys(pages), ...Object.keys(LEGAL_DOCUMENTS)];
+
+export function pageLanguages(path) {
+  return LEGAL_DOCUMENTS[path] ? LEGAL_LANGUAGES.map(({ code }) => code) : ["en", "fr"];
+}
 
 export function pageHead(path, lang) {
-  const [title, description] = pages[path][lang === "fr" ? "fr" : "en"];
-  const canonical = pageUrl(path, lang);
+  const languages = pageLanguages(path);
+  const language = languages.includes(lang) ? lang : "en";
+  const legal = LEGAL_DOCUMENTS[path];
+  const [title, description] = legal
+    ? [`${legal.labels[language]} | Desa Laguna`, legal.descriptions[language]]
+    : pages[path][language];
+  const canonical = pageUrl(path, language);
   return {
     meta: [
       { title },
@@ -71,8 +79,7 @@ export function pageHead(path, lang) {
     ],
     links: [
       { rel: "canonical", href: canonical },
-      { rel: "alternate", hrefLang: "en", href: pageUrl(path, "en") },
-      { rel: "alternate", hrefLang: "fr", href: pageUrl(path, "fr") },
+      ...languages.map((code) => ({ rel: "alternate", hrefLang: code, href: pageUrl(path, code) })),
       { rel: "alternate", hrefLang: "x-default", href: pageUrl(path, "en") },
     ],
   };

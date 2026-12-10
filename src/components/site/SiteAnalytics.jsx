@@ -58,7 +58,7 @@ function AnalyticsPreferences({ settings }) {
   }
 
   return (
-    <div className="border-t border-border bg-background px-6 py-2 text-center">
+    <div id="tracking-preferences" className="scroll-mt-36 border-t border-border bg-background px-6 py-2 text-center">
       <button
         type="button"
         aria-expanded={open}
