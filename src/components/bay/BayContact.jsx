@@ -17,8 +17,8 @@ export default function BayContact() {
 
   return (
     <section id="contact" className="scroll-mt-24 bg-bay-sand-deep py-[14vh]">
-      <div className="mx-auto w-full max-w-[1680px] px-[4vw]">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+      <div className="container-x">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <p className="bay-eyebrow text-bay-lagoon-mid">{t("Parlons-en", "Let's connect")}</p>
             <h2 className="bay-display mt-5 text-[clamp(2.6rem,6vw,5.4rem)] text-bay-lagoon">
@@ -35,7 +35,7 @@ export default function BayContact() {
               )}
             </p>
 
-            <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link to="/reserver" search={{ type: "visite" }} className="bay-btn bay-btn--coral">
                 {t("Réserver une visite", "Book a Visit")}
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
