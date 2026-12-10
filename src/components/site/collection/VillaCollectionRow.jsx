@@ -59,7 +59,7 @@ export default function VillaCollectionRow({
         <p className="mt-3 max-w-[36ch] text-[15.5px] leading-[1.6] text-foreground/70">{blurb}</p>
       </div>
 
-      <dl className="mt-6 grid grid-cols-3 gap-4 lg:col-span-2 lg:mt-0 lg:block lg:space-y-3">
+      <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-2 lg:mt-0 lg:block lg:space-y-3">
         {facts.map((fact) => (
           <div key={fact.label}>
             <dt className="text-[9.5px] uppercase tracking-[0.18em] text-foreground/45">
@@ -70,7 +70,7 @@ export default function VillaCollectionRow({
         ))}
       </dl>
 
-      <div className="mt-6 flex items-center justify-between gap-3 lg:col-span-2 lg:mt-0 lg:block">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 lg:col-span-2 lg:mt-0 lg:block">
         <p className="num text-[clamp(1.25rem,1.7vw,1.6rem)] leading-none">
           {isEn ? "USD 297,000" : "USD 297 000"}
         </p>
@@ -90,13 +90,13 @@ export default function VillaCollectionRow({
             to="/reserver"
             search={{ type: "visite", plot: villa.n }}
             onClick={(event) => event.stopPropagation()}
-            className={`inline-flex h-[52px] w-full items-center justify-center whitespace-nowrap rounded-[3px] px-4 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors lg:h-11 lg:w-auto ${
+            className={`inline-flex h-[52px] w-full items-center justify-center rounded-[3px] px-3 text-center text-[10px] font-medium uppercase tracking-[0.12em] transition-colors lg:min-h-11 lg:w-full ${
               featured
                 ? "bg-primary text-primary-foreground hover:bg-foreground"
                 : "border border-foreground/30 text-foreground hover:border-foreground hover:bg-foreground hover:text-background"
             }`}
           >
-            {t("Réserver cette villa", "Reserve this villa")}
+            {t("Réserver une visite", "Book a Visit")}
           </Link>
         ) : (
           <button
