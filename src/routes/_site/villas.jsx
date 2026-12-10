@@ -83,12 +83,12 @@ function VillasPage() {
           },
           {
             eyebrow: t("Prochaine étape", "Next step"),
-            title: t("Réserver une visite privée", "Book a private viewing"),
+            title: t("Réserver une visite", "Book a Visit"),
             text: t(
               "Une villa livrée de la phase 1 à visiter, le domaine et les plans.",
               "A delivered phase 1 villa to visit, the estate and the plans."
             ),
-            cta: t("Choisir une date", "Choose a date"),
+            cta: t("Réserver une visite", "Book a Visit"),
             to: "/reserver",
             search: { type: "visite" },
           },
