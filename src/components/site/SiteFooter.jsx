@@ -67,12 +67,12 @@ export default function SiteFooter() {
               rel="noreferrer"
               className="mt-3 inline-flex min-h-10 items-center border-b border-primary-foreground text-sm font-semibold text-bay-sand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground"
             >
-              {t("Parlons de votre projet", "Discuss your project")}
+              {t("Nous contacter", "Contact Us")}
             </a>
             <ul className="mt-2">
               <li>
                 <Link to="/reserver" search={{ type: "visite" }} className={footerLink}>
-                  {t("Réserver une visite", "Book a viewing")}
+                  {t("Réserver une visite", "Book a Visit")}
                 </Link>
               </li>
               <li>
