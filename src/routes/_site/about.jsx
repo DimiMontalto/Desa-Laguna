@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Partners from "@/components/site/Partners";
+import { CONTACT } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 
@@ -64,7 +65,11 @@ function AboutPage() {
             </article>
           ))}
         </div>
-        <Link to="/brochure" className="mt-8 inline-flex min-h-11 items-center rounded-sm bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-foreground">
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to="/reserver" search={{ type: "visite" }} className="bay-btn bay-btn--coral">{t("Réserver une visite", "Book a Visit")}</Link>
+          <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="bay-btn bay-btn--outline">{t("Nous contacter", "Contact Us")}</a>
+        </div>
+        <Link to="/brochure" className="mt-5 inline-block text-sm font-medium text-primary underline underline-offset-4">
           {t("Demander le dossier investisseur", "Request the investment brochure")}
         </Link>
       </section>
