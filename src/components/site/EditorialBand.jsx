@@ -30,12 +30,12 @@ export default function EditorialBand() {
 
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a
-                href={CONTACT.whatsappCall}
+                href={CONTACT.whatsapp}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-12 items-center gap-3 rounded-[3px] bg-background px-7 text-[11px] font-medium uppercase tracking-[0.16em] text-foreground transition-colors hover:bg-secondary"
               >
-                {t("Réserver un appel", "Book a call")}
+                {t("Nous contacter", "Contact Us")}
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
               </a>
               <Link
