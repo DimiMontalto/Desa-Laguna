@@ -30,6 +30,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Test investment model and currency conversion
-        run: node --test src/lib/roi.test.js src/lib/currency.test.js
+        run: node --test src/lib/roi.test.js src/lib/currency.test.js src/lib/owner-records.test.js
       - name: Build application
         run: npm run build
