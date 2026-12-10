@@ -1,6 +1,6 @@
-import { formatYears, pct, usd } from "@/lib/roi";
+import { formatYears, pct } from "@/lib/roi";
 
-export default function InvestmentResults({ model, inputs, isEn, t }) {
+export default function InvestmentResults({ model, inputs, isEn, t, currencyView }) {
   const notReached = t("Non atteint sur la période", "Not reached in this period");
   const tiles = [
     {
@@ -61,7 +61,7 @@ export default function InvestmentResults({ model, inputs, isEn, t }) {
         <dl className="mt-6 grid gap-3 border-t border-primary-foreground/20 pt-5">
           <div className="flex items-baseline justify-between gap-4">
             <dt className="text-xs text-primary-foreground/80">{t("Capital investi", "Capital invested")}</dt>
-            <dd className="num whitespace-nowrap text-right text-sm">{usd(model.invested, isEn)}</dd>
+            <dd className="num whitespace-nowrap text-right text-sm">{currencyView.format(model.invested)}</dd>
           </div>
           <div className="flex items-baseline justify-between gap-4">
             <dt className="text-xs text-primary-foreground/80">
@@ -88,12 +88,12 @@ export default function InvestmentResults({ model, inputs, isEn, t }) {
           {lines.map(({ label, value }) => (
             <div key={label} className="flex items-baseline justify-between gap-4 border-b border-border py-2.5">
               <dt className="text-[13px] text-muted-foreground">{label}</dt>
-              <dd className="num whitespace-nowrap text-[13.5px]">{usd(value, isEn)}</dd>
+              <dd className="num whitespace-nowrap text-[13.5px]">{currencyView.format(value)}</dd>
             </div>
           ))}
           <div className="flex items-baseline justify-between gap-4 pt-4">
             <dt className="text-sm">{t("Revenu net d’exploitation estimé", "Estimated net operating income")}</dt>
-            <dd className="num whitespace-nowrap text-lg">{usd(model.net, isEn)}</dd>
+            <dd className="num whitespace-nowrap text-lg">{currencyView.format(model.net)}</dd>
           </div>
         </dl>
         <p className="mt-4 text-xs leading-relaxed text-muted-foreground">

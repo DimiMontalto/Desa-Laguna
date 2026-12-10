@@ -1,21 +1,13 @@
+import { createCurrencyView, formatMarketRateDate, marketRate } from "@/lib/currency";
 import { useLang } from "@/lib/i18n";
 
 export default function IndicativePrice({ rates, usd, currency }) {
   const { isEn, t } = useLang();
-  const rate = currency === "AUD" ? rates?.usdToAud : rates?.usdToEur;
-  if (!rate) return null;
+  if (currency === "USD" || !rates?.date || !marketRate(currency, rates)) return null;
 
-  const locale = isEn ? "en-AU" : "fr-FR";
-  const amount = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-    currencyDisplay: "code",
-    maximumFractionDigits: 0,
-  }).format(Math.round(usd * rate / 1000) * 1000);
-  const date = new Intl.DateTimeFormat(locale, {
-    dateStyle: "medium",
-    timeZone: "UTC",
-  }).format(new Date(`${rates.date}T00:00:00Z`));
+  const view = createCurrencyView(currency, rates, isEn);
+  const amount = view.format(usd);
+  const date = formatMarketRateDate(rates.date, view.locale);
 
   return (
     <p className="text-sm leading-relaxed">

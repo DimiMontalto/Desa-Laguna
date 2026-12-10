@@ -1,9 +1,11 @@
 import SectionHead from "@/components/site/SectionHead";
+import { createCurrencyView } from "@/lib/currency";
 import { useLang } from "@/lib/i18n";
-import { ACQUISITION_COSTS, DEFAULT_INPUTS, pct, usd } from "@/lib/roi";
+import { ACQUISITION_COSTS, DEFAULT_INPUTS, pct } from "@/lib/roi";
 
-export default function Investment() {
+export default function Investment({ currencyView }) {
   const { t, isEn } = useLang();
+  const { format } = currencyView ?? createCurrencyView("USD", undefined, isEn);
   const costs = [
     { label: t("Construction", "Construction"), amount: ACQUISITION_COSTS.construction },
     { label: t("Bail foncier", "Land lease"), amount: ACQUISITION_COSTS.landLease },
@@ -26,8 +28,10 @@ export default function Investment() {
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <div className="rounded-[12px] border border-border bg-background p-6 sm:p-8">
-            <h3 className="eyebrow">{t("Prix de départ", "Starting price")}</h3>
-            <p className="num mt-3 text-[clamp(2rem,5vw,3rem)] leading-none">{usd(DEFAULT_INPUTS.investment, isEn)}</p>
+            <h3 className="eyebrow">{currencyView?.currency && currencyView.currency !== "USD"
+              ? t("Prix de départ indicatif", "Indicative starting price")
+              : t("Prix de départ", "Starting price")}</h3>
+            <p className="num mt-3 text-[clamp(2rem,5vw,3rem)] leading-none">{format(DEFAULT_INPUTS.investment)}</p>
             <p className="mt-3 text-sm text-muted-foreground">
               {t("Hors mobilier, frais de notaire et autres frais d’acquisition.", "Excludes furnishing, notary fees and other acquisition costs.")}
             </p>
@@ -36,13 +40,13 @@ export default function Investment() {
               {costs.map(({ label, amount }) => (
                 <div key={label} className="flex items-baseline justify-between gap-4 border-b border-border py-2.5">
                   <dt className="text-sm text-muted-foreground">{label}</dt>
-                  <dd className="num whitespace-nowrap text-sm">{usd(amount, isEn)}</dd>
+                  <dd className="num whitespace-nowrap text-sm">{format(amount)}</dd>
                 </div>
               ))}
               <div className="mt-4 flex items-baseline justify-between gap-4">
                 <dt className="text-sm">{t("Budget avec mobilier", "Budget including furnishing")}</dt>
                 <dd className="num whitespace-nowrap text-lg">
-                  {usd(DEFAULT_INPUTS.investment + DEFAULT_INPUTS.furnishing, isEn)}
+                  {format(DEFAULT_INPUTS.investment + DEFAULT_INPUTS.furnishing)}
                 </dd>
               </div>
             </dl>
@@ -57,7 +61,7 @@ export default function Investment() {
               </div>
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-sm">{t("Tarif moyen par nuit", "Average nightly rate")}</dt>
-                <dd className="num whitespace-nowrap text-lg">{usd(DEFAULT_INPUTS.rate, isEn)}</dd>
+                <dd className="num whitespace-nowrap text-lg">{format(DEFAULT_INPUTS.rate)}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="text-sm">{t("Échéance indicative du bail", "Indicative leasehold expiry")}</dt>

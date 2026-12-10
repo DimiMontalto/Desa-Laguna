@@ -9,10 +9,11 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { formatYears, usd } from "@/lib/roi";
+import { formatYears } from "@/lib/roi";
 
-export default function InvestmentCurve({ series, isEn, t }) {
+export default function InvestmentCurve({ series, isEn, t, currencyView }) {
   const gradientId = useId();
+  const compact = new Intl.NumberFormat(currencyView.locale, { notation: "compact", maximumFractionDigits: 1 });
 
   return (
     <div className="h-[260px] w-full">
@@ -40,7 +41,7 @@ export default function InvestmentCurve({ series, isEn, t }) {
             tickLine={false}
             axisLine={false}
             width={52}
-            tickFormatter={(value) => `${Math.round(value / 1000)}k`}
+            tickFormatter={(balance) => compact.format(currencyView.toDisplay(balance))}
           />
           <Tooltip
             contentStyle={{
@@ -50,7 +51,7 @@ export default function InvestmentCurve({ series, isEn, t }) {
               fontSize: 12,
               color: "hsl(var(--popover-foreground))",
             }}
-            formatter={(value) => [usd(value, isEn), t("Solde cumulé", "Cumulative balance")]}
+            formatter={(balance) => [currencyView.format(balance), t("Solde cumulé", "Cumulative balance")]}
             labelFormatter={(value) => formatYears(value, isEn)}
           />
           <ReferenceLine y={0} stroke="hsl(var(--muted-foreground))" strokeDasharray="4 4" />

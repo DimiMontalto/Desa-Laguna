@@ -1,7 +1,7 @@
 import InvestmentCurve from "@/components/site/investment/InvestmentCurve";
-import { computeModel, formatYears, OCCUPANCY_SCENARIOS, pct, usd } from "@/lib/roi";
+import { computeModel, formatYears, OCCUPANCY_SCENARIOS, pct } from "@/lib/roi";
 
-export default function InvestmentScenarios({ inputs, model, isEn, t }) {
+export default function InvestmentScenarios({ inputs, model, isEn, t, currencyView }) {
   return (
     <div className="mt-6 grid gap-6 lg:grid-cols-2">
       <div className="rounded-[12px] border border-border bg-card p-6 sm:p-8">
@@ -31,7 +31,7 @@ export default function InvestmentScenarios({ inputs, model, isEn, t }) {
                       <span className="block whitespace-nowrap text-xs text-muted-foreground">{t(fr, en)}</span>
                       <span className="num text-sm">{pct(occupancy, isEn, 0)}</span>
                     </th>
-                    <td className="num whitespace-nowrap px-3 py-3 text-right text-sm">{usd(row.net, isEn)}</td>
+                    <td className="num whitespace-nowrap px-3 py-3 text-right text-sm">{currencyView.format(row.net)}</td>
                     <td className="num whitespace-nowrap py-3 pl-3 text-right text-sm">{pct(row.roi, isEn, 1)}</td>
                   </tr>
                 );
@@ -49,7 +49,7 @@ export default function InvestmentScenarios({ inputs, model, isEn, t }) {
       </div>
 
       <div className="rounded-[12px] border border-border bg-card p-6 sm:p-8">
-        <h3 className="eyebrow">{t("Flux de trésorerie cumulés", "Cumulative cash flow")}</h3>
+        <h3 className="eyebrow">{t("Flux de trésorerie cumulés", "Cumulative cash flow")} ({currencyView.currency})</h3>
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
           {model.rentalMonths > 0
             ? t(
@@ -62,7 +62,7 @@ export default function InvestmentScenarios({ inputs, model, isEn, t }) {
               )}
         </p>
         <div className="mt-4">
-          <InvestmentCurve series={model.series} isEn={isEn} t={t} />
+          <InvestmentCurve series={model.series} isEn={isEn} t={t} currencyView={currencyView} />
         </div>
       </div>
     </div>

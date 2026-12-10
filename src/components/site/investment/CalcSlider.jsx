@@ -1,18 +1,23 @@
+import { useId } from "react";
 import { useLang } from "@/lib/i18n";
 
-export default function CalcSlider({ label, value, min, max, step = 1, suffix = "", disabled, onChange }) {
+export default function CalcSlider({
+  label, value, min, max, step = 1, suffix = "", valueText, valueControl, disabled, onChange,
+}) {
+  const id = useId();
   const { isEn } = useLang();
-  const formattedValue = `${value.toLocaleString(isEn ? "en-US" : "fr-FR")}${suffix}`;
+  const formattedValue = valueText ?? `${value.toLocaleString(isEn ? "en-US" : "fr-FR")}${suffix}`;
 
   return (
-    <label className="block">
-      <span className="flex items-baseline justify-between gap-3">
-        <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{label}</span>
-        <span className="num text-[14px] whitespace-nowrap" aria-hidden="true">
-          {formattedValue}
-        </span>
-      </span>
+    <div>
+      <div className="flex items-center justify-between gap-3">
+        <label htmlFor={id} className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{label}</label>
+        {valueControl ?? (
+          <span className="num text-[14px] whitespace-nowrap" aria-hidden="true">{formattedValue}</span>
+        )}
+      </div>
       <input
+        id={id}
         type="range"
         min={min}
         max={max}
@@ -23,6 +28,6 @@ export default function CalcSlider({ label, value, min, max, step = 1, suffix = 
         onChange={(event) => onChange(Number(event.target.value))}
         className="mt-3 w-full cursor-pointer accent-primary"
       />
-    </label>
+    </div>
   );
 }

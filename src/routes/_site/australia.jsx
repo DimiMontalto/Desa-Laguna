@@ -104,7 +104,7 @@ function AustraliaPage() {
             <article key={to} className="flex flex-col rounded-lg border border-border bg-card p-6">
               <h3 className="h3">{title}</h3>
               <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{detail}</p>
-              <Link to={to} className="mt-5 font-medium text-primary underline underline-offset-4">
+              <Link to={to} search={to === "/investment" ? { market: "au" } : undefined} className="mt-5 font-medium text-primary underline underline-offset-4">
                 {action}
               </Link>
             </article>

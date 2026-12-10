@@ -1,14 +1,21 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import IndicativePrice from "@/components/site/IndicativePrice";
 import Investment from "@/components/site/Investment";
 import InvestmentCalculator from "@/components/site/InvestmentCalculator";
+import InvestmentCurrency from "@/components/site/InvestmentCurrency";
 import PaymentPlan from "@/components/site/PaymentPlan";
+import { createCurrencyView, currencyCode, normalizeMarket, preferredCurrency } from "@/lib/currency";
 import { getIndicativeRates } from "@/lib/exchange-rates";
 import { useLang } from "@/lib/i18n";
 import { DEFAULT_INPUTS } from "@/lib/roi";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/_site/investment")({
+  validateSearch: (search) => ({
+    currency: currencyCode(search.currency),
+    market: normalizeMarket(search.market),
+  }),
   loader: () => getIndicativeRates(),
   head: ({ match }) => pageHead("/investment", match.search.lang),
   component: InvestmentPage,
@@ -17,6 +24,25 @@ export const Route = createFileRoute("/_site/investment")({
 function InvestmentPage() {
   const { isEn, t } = useLang();
   const rates = Route.useLoaderData();
+  const { currency, market } = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const hash = useRouterState({ select: (state) => state.location.hash });
+  const [locales, setLocales] = useState([]);
+  useEffect(() => {
+    setLocales(window.navigator.languages ?? []);
+  }, []);
+
+  const requestedCurrency = preferredCurrency(currency, market, locales, isEn);
+  const currencyView = createCurrencyView(requestedCurrency, rates, isEn);
+
+  function selectCurrency(code) {
+    navigate({
+      search: (previous) => ({ ...previous, currency: code }),
+      hash,
+      replace: true,
+      resetScroll: false,
+    });
+  }
 
   return (
     <>
@@ -33,10 +59,10 @@ function InvestmentPage() {
             )}
           </p>
           <div className="mt-3 text-bay-sand/85">
-            <IndicativePrice rates={rates} usd={DEFAULT_INPUTS.investment} currency={isEn ? "AUD" : "EUR"} />
+            <IndicativePrice rates={rates} usd={DEFAULT_INPUTS.investment} currency={currencyView.currency} />
           </div>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link to="/investment" hash="simulateur" className="inline-flex min-h-11 items-center rounded-sm bg-bay-sand px-5 text-sm font-medium text-bay-lagoon hover:bg-white">
+            <Link to="/investment" search={true} hash="simulateur" className="inline-flex min-h-11 items-center rounded-sm bg-bay-sand px-5 text-sm font-medium text-bay-lagoon hover:bg-white">
               {t("Simuler le rendement", "Calculate rental returns")}
             </Link>
             <Link to="/brochure" className="inline-flex min-h-11 items-center rounded-sm border border-bay-sand/70 px-5 text-sm font-medium hover:bg-white/10">
@@ -45,8 +71,18 @@ function InvestmentPage() {
           </div>
         </div>
       </section>
-      <Investment />
-      <InvestmentCalculator />
+      <Investment currencyView={currencyView} />
+      <InvestmentCalculator
+        currencyView={currencyView}
+        currencyControls={
+          <InvestmentCurrency
+            view={currencyView}
+            requestedCurrency={requestedCurrency}
+            rates={rates}
+            onChange={selectCurrency}
+          />
+        }
+      />
       <PaymentPlan />
     </>
   );

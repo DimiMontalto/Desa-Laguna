@@ -3,29 +3,41 @@ const MAX_RATE_AGE = 7 * 24 * 60 * 60 * 1000;
 const REFRESH_INTERVAL = 4 * 60 * 60 * 1000;
 const RETRY_INTERVAL = 5 * 60 * 1000;
 
+// ECB daily reference rates retrieved on 10 December 2026. The same expiry
+// check applies to this snapshot and to rates fetched at runtime.
+const ECB_SNAPSHOT = {
+  date: "2026-12-09",
+  euroRates: { USD: 1.0880, AUD: 1.6507, GBP: 0.83390, SGD: 1.4064 },
+};
+
 let cachedRates = null;
 let nextRefresh = 0;
 
-export function parseEuroReferenceRates(xml, now = Date.now()) {
-  const date = xml.match(/\btime=['"](\d{4}-\d{2}-\d{2})['"]/u)?.[1];
-  const timestamp = date ? Date.parse(`${date}T00:00:00Z`) : NaN;
-  if (!Number.isFinite(timestamp) || timestamp > now || now - timestamp > MAX_RATE_AGE) {
+function isCurrentRateDate(date, now) {
+  const timestamp = Date.parse(`${date}T00:00:00Z`);
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().startsWith(`${date}T`)
+    && timestamp <= now && now - timestamp <= MAX_RATE_AGE;
+}
+
+function ratesFromEuro(date, euroRates, now) {
+  const { USD, AUD, GBP, SGD } = euroRates;
+  if (!isCurrentRateDate(date, now) || ![USD, AUD, GBP, SGD].every((rate) => Number.isFinite(rate) && rate > 0)) {
     return null;
   }
 
-  const euroRates = new Map();
+  return { date, usdToAud: AUD / USD, usdToEur: 1 / USD, usdToGbp: GBP / USD, usdToSgd: SGD / USD };
+}
+
+export function parseEuroReferenceRates(xml, now = Date.now()) {
+  const date = xml.match(/\btime=['"](\d{4}-\d{2}-\d{2})['"]/u)?.[1];
+  const euroRates = {};
   for (const [cube] of xml.matchAll(/<Cube\b[^>]*\/>/gu)) {
-    const currency = cube.match(/\bcurrency=['"](USD|AUD)['"]/u)?.[1];
+    const currency = cube.match(/\bcurrency=['"](USD|AUD|GBP|SGD)['"]/u)?.[1];
     if (!currency) continue;
-    const rate = Number(cube.match(/\brate=['"](\d+(?:\.\d+)?)['"]/u)?.[1]);
-    if (Number.isFinite(rate) && rate > 0) euroRates.set(currency, rate);
+    euroRates[currency] = Number(cube.match(/\brate=['"](\d+(?:\.\d+)?)['"]/u)?.[1]);
   }
 
-  const euroToUsd = euroRates.get("USD");
-  const euroToAud = euroRates.get("AUD");
-  if (!euroToUsd || !euroToAud) return null;
-
-  return { date, usdToEur: 1 / euroToUsd, usdToAud: euroToAud / euroToUsd };
+  return ratesFromEuro(date, euroRates, now);
 }
 
 export async function loadEuroReferenceRates() {
@@ -42,8 +54,8 @@ export async function loadEuroReferenceRates() {
     nextRefresh = Date.now() + (fresh ? REFRESH_INTERVAL : RETRY_INTERVAL);
   }
 
-  if (!cachedRates || now - Date.parse(`${cachedRates.date}T00:00:00Z`) > MAX_RATE_AGE) {
-    return null;
+  if (cachedRates && isCurrentRateDate(cachedRates.date, now)) {
+    return cachedRates;
   }
-  return cachedRates;
+  return ratesFromEuro(ECB_SNAPSHOT.date, ECB_SNAPSHOT.euroRates, now);
 }

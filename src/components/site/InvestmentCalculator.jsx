@@ -1,10 +1,12 @@
 import { useState } from "react";
 import SectionHead from "@/components/site/SectionHead";
+import CalcCurrencyInput from "@/components/site/investment/CalcCurrencyInput";
 import CalcSlider from "@/components/site/investment/CalcSlider";
 import CalcFixedRow from "@/components/site/investment/CalcFixedRow";
 import ChannelPicker from "@/components/site/investment/ChannelPicker";
 import InvestmentResults from "@/components/site/investment/InvestmentResults";
 import InvestmentScenarios from "@/components/site/investment/InvestmentScenarios";
+import { createCurrencyView } from "@/lib/currency";
 import { useLang } from "@/lib/i18n";
 import { BUILD_DURATION_MONTHS } from "@/lib/paymentSchedule";
 import {
@@ -14,15 +16,21 @@ import {
   LEASEHOLD_END_MONTH,
   OPEX_REF_OCCUPANCY,
   pct,
-  usd,
 } from "@/lib/roi";
 import { PHASE3_BUILD_START } from "@/lib/villas";
 
-export default function InvestmentCalculator() {
+const MIN_NIGHTLY_RATE = 100;
+const MAX_NIGHTLY_RATE = 800;
+
+export default function InvestmentCalculator({ currencyView, currencyControls }) {
   const { t, isEn } = useLang();
+  const display = currencyView ?? createCurrencyView("USD", undefined, isEn);
   const [inputs, setInputs] = useState(() => ({ ...DEFAULT_INPUTS, startMonth: currentMonth() }));
   const model = computeModel(inputs);
   const maxYears = Math.ceil(model.availableMonths / 12);
+  const currencyInputKey = `${display.currency}:${display.locale}:${display.rate}`;
+  const nightlyLabel = t("Tarif moyen par nuit", "Average nightly rate");
+  const feesLabel = t("Frais d’acquisition et de notaire", "Acquisition and notary fees");
 
   const set = (key) => (value) => setInputs((prev) => ({ ...prev, [key]: value }));
   const setChannel = (channel) =>
@@ -38,6 +46,7 @@ export default function InvestmentCalculator() {
             "Adjust occupancy, the nightly rate and your costs. The calculator estimates first-year returns and cash flow from the first payment."
           )}
         />
+        {currencyControls && <div className="mt-6">{currencyControls}</div>}
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           <div className="rounded-[12px] border border-border bg-card p-6 sm:p-8">
@@ -53,12 +62,24 @@ export default function InvestmentCalculator() {
                 onChange={set("occupancy")}
               />
               <CalcSlider
-                label={t("Tarif moyen par nuit", "Average nightly rate")}
+                label={nightlyLabel}
                 value={inputs.rate}
-                min={100}
-                max={800}
-                step={10}
-                suffix=" USD"
+                min={MIN_NIGHTLY_RATE}
+                max={MAX_NIGHTLY_RATE}
+                step="any"
+                valueText={display.format(inputs.rate, 2)}
+                valueControl={(
+                  <CalcCurrencyInput
+                    key={currencyInputKey}
+                    currencyView={display}
+                    label={nightlyLabel}
+                    value={inputs.rate}
+                    min={MIN_NIGHTLY_RATE}
+                    max={MAX_NIGHTLY_RATE}
+                    onChange={set("rate")}
+                    className="w-32 shrink-0"
+                  />
+                )}
                 onChange={set("rate")}
               />
               <ChannelPicker
@@ -80,10 +101,10 @@ export default function InvestmentCalculator() {
               <div className="space-y-3">
                 <CalcFixedRow
                   label={t("Charges d’exploitation annuelles", "Annual operating costs")}
-                  value={usd(model.opex, isEn)}
+                  value={display.format(model.opex)}
                   note={t(
-                    `${usd(inputs.opex, isEn)} à ${pct(OPEX_REF_OCCUPANCY, isEn, 0)} d’occupation. ${pct(inputs.opexVariablePct, isEn, 0)} des charges varient avec l’occupation.`,
-                    `${usd(inputs.opex, isEn)} at ${pct(OPEX_REF_OCCUPANCY, isEn, 0)} occupancy. ${pct(inputs.opexVariablePct, isEn, 0)} of costs vary with occupancy.`
+                    `${display.format(inputs.opex)} à ${pct(OPEX_REF_OCCUPANCY, isEn, 0)} d’occupation. ${pct(inputs.opexVariablePct, isEn, 0)} des charges varient avec l’occupation.`,
+                    `${display.format(inputs.opex)} at ${pct(OPEX_REF_OCCUPANCY, isEn, 0)} occupancy. ${pct(inputs.opexVariablePct, isEn, 0)} of costs vary with occupancy.`
                   )}
                 />
                 <CalcFixedRow
@@ -158,8 +179,8 @@ export default function InvestmentCalculator() {
               <label className="flex cursor-pointer items-center justify-between gap-4">
                 <span className="text-sm text-muted-foreground">
                   {t(
-                    `Inclure le mobilier (${usd(inputs.furnishing, isEn)})`,
-                    `Include furnishing (${usd(inputs.furnishing, isEn)})`
+                    `Inclure le mobilier (${display.format(inputs.furnishing)})`,
+                    `Include furnishing (${display.format(inputs.furnishing)})`
                   )}
                 </span>
                 <input
@@ -171,25 +192,24 @@ export default function InvestmentCalculator() {
               </label>
               <label className="block">
                 <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                  {t("Frais d’acquisition et de notaire (USD)", "Acquisition and notary fees (USD)")}
+                  {feesLabel}
                 </span>
-                <input
-                  type="number"
-                  inputMode="decimal"
-                  min="0"
-                  step="0.01"
+                <CalcCurrencyInput
+                  key={currencyInputKey}
+                  currencyView={display}
+                  label={feesLabel}
                   value={inputs.acquisitionFees}
-                  onChange={(event) => set("acquisitionFees")(Math.max(0, event.target.valueAsNumber || 0))}
-                  className="mt-2 w-full rounded-[3px] border border-border bg-background px-3 py-2 text-sm"
+                  onChange={set("acquisitionFees")}
+                  className="mt-2"
                 />
               </label>
             </div>
           </div>
 
-          <InvestmentResults model={model} inputs={inputs} isEn={isEn} t={t} />
+          <InvestmentResults model={model} inputs={inputs} isEn={isEn} t={t} currencyView={display} />
         </div>
 
-        <InvestmentScenarios inputs={inputs} model={model} isEn={isEn} t={t} />
+        <InvestmentScenarios inputs={inputs} model={model} isEn={isEn} t={t} currencyView={display} />
       </div>
     </section>
   );
