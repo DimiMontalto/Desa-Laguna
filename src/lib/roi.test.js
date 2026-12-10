@@ -50,3 +50,12 @@ test("applies operating cost inflation separately from nightly rate growth", () 
   assert.equal(flat.series.at(-1).balance - withCostGrowth.series.at(-1).balance, 721);
   assert.ok(withCostGrowth.irr < flat.irr);
 });
+
+test("operating costs rise gradually with occupancy and match the 87% baseline", () => {
+  const cases = [[30,10995],[70,13735],[80,14420],[87,14900],[90,15106],[100,15791]];
+  for (const [occupancy, expected] of cases) {
+    const model = computeModel({ ...reference, occupancy });
+    assert.equal(model.opex, expected);
+    assert.equal(model.net, model.gross - model.ota - model.management - model.tax - model.opex - model.renovation);
+  }
+});
