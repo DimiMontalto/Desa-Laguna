@@ -96,6 +96,33 @@ export default function PaymentPlan() {
           </div>
         </div>
 
+        <aside className="mt-10 grid gap-7 rounded-[12px] border border-border bg-card p-6 sm:p-8 lg:grid-cols-2 lg:gap-10 lg:p-10">
+          <div>
+            <p className="eyebrow">{t("Investissez où que vous soyez", "Invest from anywhere")}</p>
+            <h3 className="h3 mt-3">
+              {t("De la réservation à la remise des clés, à distance.", "From reservation to handover, remotely.")}
+            </h3>
+            <p className="mt-4 text-[14px] leading-[1.75] text-muted-foreground">
+              {t(
+                "Vous pouvez organiser votre acquisition en ligne, de la réservation aux formalités contractuelles et aux paiements, sous réserve des exigences légales et notariales applicables. Vous n’avez pas besoin de vous déplacer à Nusa Lembongan pendant la construction : votre venue est prévue pour la remise des clés.",
+                "Your purchase can be arranged online, from reservation to contractual formalities and payments, subject to applicable legal and notarial requirements. There is no need to travel to Nusa Lembongan during construction: your in-person visit is planned for the key handover."
+              )}
+            </p>
+          </div>
+          <div className="border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <p className="eyebrow">{t("L’avantage Desa Laguna", "The Desa Laguna advantage")}</p>
+            <h3 className="h3 mt-3">
+              {t("Votre villa, à portée de main.", "Your villa, at your fingertips.")}
+            </h3>
+            <p className="mt-4 text-[14px] leading-[1.75] text-muted-foreground">
+              {t(
+                "Grâce à notre application, vous pouvez suivre à distance l’avancement de la construction de votre villa et les différentes étapes du projet. Où que vous soyez dans le monde, vous restez informé, du début des travaux jusqu’à la remise des clés.",
+                "With our application, you can follow your villa’s construction progress and project milestones remotely. Wherever you are in the world, stay informed from the start of construction right through to key handover."
+              )}
+            </p>
+          </div>
+        </aside>
+
         <p className="mt-8 text-[11.5px] leading-[1.7] text-muted-foreground">
           {t(
             "Le délai de construction court à compter du démarrage effectif des travaux. Il peut varier selon la logistique insulaire, les autorisations, la disponibilité des matériaux ou un cas de force majeure.",
