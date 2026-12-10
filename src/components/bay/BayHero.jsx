@@ -28,8 +28,8 @@ export default function BayHero() {
       label: t("Dernière phase · phase 3", "Final phase · Phase 3"),
       value: t(`${PHASE3_COUNT} villas`, `${PHASE3_COUNT} Villas`),
       sub: t(
-        `${PHASE3_OPTION_COUNT} sous option sur ${PHASE3_COUNT} villas`,
-        `${PHASE3_OPTION_COUNT} of ${PHASE3_COUNT} villas under option`
+        `${PHASE3_OPTION_COUNT} villa${PHASE3_OPTION_COUNT === 1 ? "" : "s"} sous option`,
+        `${PHASE3_OPTION_COUNT} villa${PHASE3_OPTION_COUNT === 1 ? "" : "s"} under option`
       ),
     },
     {
