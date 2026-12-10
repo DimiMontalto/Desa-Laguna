@@ -47,9 +47,6 @@ export default function SiteHeader() {
       <div className="container-x flex h-[102px] items-center justify-between gap-4 sm:h-[132px]">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <BrandLogo className="h-[76px] sm:h-[108px]" />
-          <span className="hidden text-[9px] uppercase tracking-[0.3em] text-muted-foreground 2xl:inline">
-            Nusa Lembongan
-          </span>
         </Link>
 
         <nav className="hidden items-center gap-3 2xl:flex">
