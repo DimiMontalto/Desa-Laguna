@@ -18,8 +18,8 @@ export default function BayView() {
 
   return (
     <section className="bg-bay-sand py-[14vh]">
-      <div className="mx-auto w-full max-w-[1680px] px-[4vw]">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="container-x">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <motion.figure
             className="relative lg:col-span-7"
             initial={reduce ? false : { opacity: 0, y: 24 }}
