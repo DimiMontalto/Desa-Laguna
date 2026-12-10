@@ -129,7 +129,7 @@ export default function VillaShowcase() {
                 search={{ type: "visite" }}
                 className="inline-flex h-[46px] items-center justify-center rounded-[3px] bg-primary px-6 text-[11px] font-medium uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-foreground"
               >
-                {t("Réserver une visite privée", "Book a private viewing")}
+                {t("Réserver une visite", "Book a Visit")}
               </Link>
               <a
                 href="#investissement"
