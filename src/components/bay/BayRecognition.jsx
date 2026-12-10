@@ -76,7 +76,7 @@ export default function BayRecognition() {
 
   return (
     <section className="border-y border-border bg-background py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-[1680px] px-[4vw]">
+      <div className="container-x">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <p className="bay-eyebrow text-bay-lagoon-mid">
             {t("La baie, vue d'ailleurs", "The bay, seen from elsewhere")}
