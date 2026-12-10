@@ -10,14 +10,14 @@ export default function MobileCtaBar() {
   if (path === "/reserver") return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur sm:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden">
       <div className="flex items-center gap-2 px-3 py-2.5">
         <Link
           to="/reserver"
           search={{ type: "visite" }}
-          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[3px] bg-primary text-[10.5px] font-medium uppercase tracking-[0.14em] text-primary-foreground"
+          className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 px-1 text-center rounded-[3px] bg-primary text-[10.5px] font-medium uppercase tracking-[0.07em] text-primary-foreground"
         >
-          <CalendarCheck className="h-4 w-4" strokeWidth={1.6} />
+          <CalendarCheck className="h-4 w-4 shrink-0" strokeWidth={1.6} />
           {t("Réserver une visite", "Book a Visit")}
         </Link>
         <a
@@ -25,9 +25,9 @@ export default function MobileCtaBar() {
           target="_blank"
           rel="noreferrer"
           aria-label={t("Nous contacter", "Contact Us")}
-          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[3px] border border-foreground text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground"
+          className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 px-1 text-center rounded-[3px] border border-foreground text-[10.5px] font-medium uppercase tracking-[0.07em] text-foreground"
         >
-          <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
+          <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.6} />
           {t("Nous contacter", "Contact Us")}
         </a>
       </div>
