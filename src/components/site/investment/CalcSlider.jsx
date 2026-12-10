@@ -10,8 +10,8 @@ export default function CalcSlider({
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-3">
-        <label htmlFor={id} className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{label}</label>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <label htmlFor={id} className="min-w-0 flex-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{label}</label>
         {valueControl ?? (
           <span className="num text-[14px] whitespace-nowrap" aria-hidden="true">{formattedValue}</span>
         )}
@@ -26,7 +26,7 @@ export default function CalcSlider({
         disabled={disabled}
         aria-valuetext={formattedValue}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="mt-3 w-full cursor-pointer accent-primary"
+        className="mt-3 h-6 w-full cursor-pointer accent-primary"
       />
     </div>
   );
