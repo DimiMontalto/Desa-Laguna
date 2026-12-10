@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import BrandLogo from "@/components/site/BrandLogo";
+import { CONTACT } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
 
 export default function SiteHeader() {
@@ -17,7 +18,6 @@ export default function SiteHeader() {
     { label: t("Réalisations", "Track record"), to: "/track-record" },
     { label: t("À propos", "About"), to: "/about" },
     { label: "FAQ", to: "/faq" },
-    { label: t("Contact", "Contact"), to: "/", hash: "contact" },
   ];
 
   const switcher = (
@@ -52,7 +52,7 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-3 xl:flex 2xl:gap-5">
+        <nav className="hidden items-center gap-3 2xl:flex">
           {links.map((link) => (
             <Link
               key={`${link.to}-${link.hash || "top"}`}
@@ -70,15 +70,19 @@ export default function SiteHeader() {
         <div className="flex items-center gap-2">
           {switcher}
           <Link
-            to="/brochure"
+            to="/reserver"
+            search={{ type: "visite" }}
             className="hidden min-h-11 items-center whitespace-nowrap rounded-[3px] bg-primary px-4 text-[11px] font-medium uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-foreground sm:inline-flex"
           >
-            {t("Dossier investisseur", "Investor brochure")}
+            {t("Réserver une visite", "Book a Visit")}
           </Link>
+          <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="hidden min-h-11 items-center whitespace-nowrap rounded-[3px] border border-foreground px-4 text-[11px] font-medium uppercase tracking-[0.12em] text-foreground transition-colors hover:bg-foreground hover:text-background 2xl:inline-flex">
+            {t("Nous contacter", "Contact Us")}
+          </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-border xl:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-border 2xl:hidden"
             aria-label={open ? t("Fermer le menu", "Close menu") : t("Ouvrir le menu", "Open menu")}
             aria-expanded={open}
           >
@@ -88,7 +92,7 @@ export default function SiteHeader() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background xl:hidden">
+        <div className="border-t border-border bg-background 2xl:hidden">
           <nav className="container-x flex max-h-[calc(100dvh-140px)] flex-col overflow-y-auto py-2">
             {links.map((link) => (
               <Link
@@ -102,19 +106,16 @@ export default function SiteHeader() {
               </Link>
             ))}
             <Link
-              to="/brochure"
+              to="/reserver"
+              search={{ type: "visite" }}
               onClick={() => setOpen(false)}
               className="mt-3 inline-flex h-11 items-center justify-center rounded-[3px] bg-primary text-[11px] uppercase tracking-[0.16em] text-primary-foreground"
             >
-              {t("Demander le dossier investisseur", "Request the investment brochure")}
+              {t("Réserver une visite", "Book a Visit")}
             </Link>
-            <Link
-              to="/reserver"
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex h-11 items-center justify-center rounded-[3px] border border-foreground text-[11px] uppercase tracking-[0.16em]"
-            >
-              {t("Réserver une visite", "Book a viewing")}
-            </Link>
+            <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="mt-2 inline-flex h-11 items-center justify-center rounded-[3px] border border-foreground text-[11px] uppercase tracking-[0.16em]">
+              {t("Nous contacter", "Contact Us")}
+            </a>
           </nav>
         </div>
       )}
