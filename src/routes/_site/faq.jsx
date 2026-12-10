@@ -39,7 +39,7 @@ function FaqPage() {
               search={{ type: "visite" }}
               className="btn-split"
             >
-              <span>{t("Réserver maintenant", "Book now")}</span>
+              <span>{t("Réserver une visite", "Book a Visit")}</span>
               <span className="btn-split__divider" aria-hidden="true" />
               <span className="btn-split__arrow" aria-hidden="true">
                 <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={1.4} />
@@ -51,7 +51,7 @@ function FaqPage() {
               rel="noreferrer"
               className="btn-ghost"
             >
-              WhatsApp
+              {t("Nous contacter", "Contact Us")}
             </a>
           </div>
         </div>
@@ -120,7 +120,7 @@ function FaqPage() {
               search={{ type: "visite" }}
               className="inline-flex h-[46px] items-center justify-center gap-2 rounded-[3px] bg-primary-foreground px-6 text-[11px] font-medium uppercase tracking-[0.16em] text-foreground transition-colors hover:bg-background"
             >
-              {t("Réserver maintenant", "Book now")}
+              {t("Réserver une visite", "Book a Visit")}
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
             <a
@@ -130,7 +130,7 @@ function FaqPage() {
               className="inline-flex h-[46px] items-center justify-center gap-2 rounded-[3px] border border-background/40 px-6 text-[11px] font-medium uppercase tracking-[0.16em] text-background transition-colors hover:border-background"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
-              WhatsApp
+              {t("Nous contacter", "Contact Us")}
             </a>
           </div>
         </div>
