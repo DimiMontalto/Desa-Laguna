@@ -1,0 +1,3 @@
+# Vercel migration preview
+
+This branch is a visual review only. No owner or partner account is enabled; never trust ChatGPT Sites request headers on Vercel. All booking and brochure writes are disabled, analytics IDs are unset and the preview is marked noindex. Existing domain and D1 data stay untouched. Vercel install: npm ci && npm install --no-save --package-lock=false nitro@3.0.261103-rc. Before production, commit a reproducible lockfile, connect a durable database and migrate existing bookings/leads, implement verified authentication and per-owner roles, test all submissions and private authorization, then switch DNS. No access database requested at this stage.

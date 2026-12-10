@@ -112,14 +112,7 @@ function ReserverPage() {
             </div>
 
             <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:gap-10">
-              <BookingForm
-                values={values}
-                setField={setField}
-                errors={errors}
-                submitting={submitting}
-                onSubmit={onSubmit}
-                today={today}
-              />
+              <div className="rounded-lg border border-border bg-card p-6"><p>{t("Les réservations sont désactivées dans cet aperçu.", "Bookings are disabled in this preview.")}</p></div>
               <BookingAside />
             </div>
           </>

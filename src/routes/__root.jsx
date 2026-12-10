@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/sonner";
 import appCss from "@/index.css?url";
 
 const getAnalyticsSettings = createServerFn({ method: "GET" }).handler(async () => {
-  const { env } = await import("cloudflare:workers");
+  const { env } = await import("@/lib/migration-preview.server");
   const ga4 = typeof env.DESA_LAGUNA_GA4_ID === "string" ? env.DESA_LAGUNA_GA4_ID.trim() : "";
   const meta = typeof env.DESA_LAGUNA_META_PIXEL_ID === "string" ? env.DESA_LAGUNA_META_PIXEL_ID.trim() : "";
 
@@ -22,6 +22,7 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
+      { name: "robots", content: "noindex,nofollow" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Desa Laguna" },
       { name: "description", content: "Découvrez les villas de Desa Laguna à Mushroom Bay, Nusa Lembongan." },
@@ -46,6 +47,7 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <>
+      <div role="status" className="bg-[#104b42] px-4 py-2 text-center text-xs text-white">Migration preview / Aperçu de migration — no real bookings or private accounts / aucune réservation ni compte réel.</div>
       <Outlet />
       <Toaster />
     </>

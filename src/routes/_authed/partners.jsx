@@ -46,7 +46,7 @@ function PartnersPage() {
           <LockKeyhole className="mx-auto mb-4 h-6 w-6 text-primary" />
           <h1 className="h2">Partners Access</h1>
           <p className="mt-4 text-muted-foreground">{t("Cet espace privé est réservé aux partenaires autorisés de Desa Laguna.", "This private space is reserved for authorized Desa Laguna partners.")}</p>
-          <a className="mt-6 inline-flex rounded bg-primary px-5 py-3 text-primary-foreground" href={"/signin-with-chatgpt?return_to=" + encodeURIComponent(returnTo)}>{t("Se connecter avec ChatGPT", "Sign in with ChatGPT")}</a>
+          <p className="mt-6 text-sm">{t("Connexion en préparation.", "Sign-in coming soon.")}</p>
         </section>
       ) : (
         <section className="mx-auto max-w-6xl">

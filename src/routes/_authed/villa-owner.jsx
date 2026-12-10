@@ -53,7 +53,7 @@ function OwnerPage() {
             {error ? <p role="alert" className="mt-6 text-sm">{t("Impossible de vérifier votre accès. Veuillez réessayer.", "Unable to verify access. Please retry.")}</p> : !access ? <p role="status" className="mt-6 text-sm">{t("Vérification de votre accès…", "Checking your access…")}</p> : !access.owner ? (
               <div className="mt-6">
                 {access.signedIn && <p role="status" className="mb-4 text-sm">{t("Votre espace propriétaire n’est pas encore activé. Contactez l’équipe Desa Laguna.", "Your owner account has not been activated. Please contact the Desa Laguna team.")}</p>}
-                <a className={button} href={"/signin-with-chatgpt?return_to=" + encodeURIComponent(returnTo)}><LockKeyhole className="h-4 w-4"/>{access.signedIn ? t("Changer de compte", "Switch account") : t("Connexion sécurisée", "Secure sign in")}</a>
+                <p className="rounded border border-[#dcd2c0] p-3 text-sm">{t("Connexion en préparation.", "Sign-in coming soon.")}</p>
               </div>
             ) : <p className="mt-6 font-medium">{t("Bienvenue", "Welcome")}{access.owner.name ? ", " + access.owner.name : ""}.</p>}
             <div className="mt-6 border-t border-[#dcd2c0] pt-5">

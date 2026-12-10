@@ -1,4 +1,4 @@
-import { env } from "cloudflare:workers";
+import { env } from "./migration-preview.server";
 import { isBookingAdmin } from "./bookings.server";
 
 const PAGE_SIZE = 50;

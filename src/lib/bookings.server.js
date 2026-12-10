@@ -1,16 +1,6 @@
-import { env } from "cloudflare:workers";
-import { getRequest } from "@tanstack/react-start/server";
+import { env } from "./migration-preview.server";
 
-export function isBookingAdmin() {
-  const headers = getRequest().headers;
-  const email = headers.get("oai-authenticated-user-email");
-  return Boolean(
-    headers.get("oai-authenticated-user-id") &&
-    email &&
-    env.DESA_LAGUNA_ADMIN_EMAIL &&
-    email.toLowerCase() === env.DESA_LAGUNA_ADMIN_EMAIL.trim().toLowerCase()
-  );
-}
+export function isBookingAdmin() { return false; }
 
 export async function saveBooking(details) {
   const id = crypto.randomUUID();

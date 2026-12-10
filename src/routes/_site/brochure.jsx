@@ -117,7 +117,8 @@ function BrochurePage() {
               aria-busy={submitting}
               className="mt-8 rounded-xl border border-border bg-card p-6 sm:p-8"
             >
-              <fieldset disabled={!ready || submitting} className="grid gap-5">
+              <p className="mb-4 text-sm">{t("Les envois sont désactivés dans cet aperçu.", "Submissions are disabled in this preview.")}</p>
+              <fieldset disabled={true} className="grid gap-5">
                 <Field label={t("Nom complet", "Full name")} htmlFor="brochure-name">
                   <input
                     id="brochure-name"
