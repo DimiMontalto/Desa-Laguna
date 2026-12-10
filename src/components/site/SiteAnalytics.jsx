@@ -11,13 +11,15 @@ import {
 
 const choiceButton = "min-h-11 rounded-sm border border-primary px-4 text-sm font-medium text-primary";
 
-export default function SiteAnalytics() {
+export default function SiteAnalytics({ buttonClassName }) {
   const settings = useLoaderData({ from: "__root__" });
-  return settings.ga4 || settings.meta ? <AnalyticsPreferences settings={settings} /> : null;
+  return settings.ga4 || settings.meta
+    ? <AnalyticsPreferences settings={settings} buttonClassName={buttonClassName} />
+    : null;
 }
 
-function AnalyticsPreferences({ settings }) {
-  const { t } = useLang();
+function AnalyticsPreferences({ settings, buttonClassName }) {
+  const { lang, t } = useLang();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [consent, setConsent] = useState(null);
   const [open, setOpen] = useState(false);
@@ -58,20 +60,25 @@ function AnalyticsPreferences({ settings }) {
   }
 
   return (
-    <div id="tracking-preferences" className="scroll-mt-36 border-t border-border bg-background px-6 py-2 text-center">
+    <>
       <button
+        id="tracking-preferences"
         type="button"
+        lang={lang}
         aria-expanded={open}
+        aria-controls={open ? "tracking-preferences-panel" : undefined}
         onClick={() => setOpen((shown) => !shown)}
-        className="min-h-11 text-sm text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground"
+        className={`scroll-mt-12 ${buttonClassName}`}
       >
         {t("Préférences de suivi", "Tracking preferences")}
       </button>
       {open && (
         <section
+          id="tracking-preferences-panel"
           role="dialog"
+          lang={lang}
           aria-labelledby="tracking-preferences-heading"
-          className="fixed inset-x-3 bottom-[72px] z-50 mx-auto max-h-[70vh] max-w-lg overflow-y-auto rounded border border-border bg-background p-5 text-left shadow-xl sm:bottom-5 sm:inset-x-5"
+          className="fixed inset-x-3 bottom-[72px] z-50 mx-auto max-h-[70vh] max-w-lg overflow-y-auto rounded border border-border bg-background p-5 text-left text-foreground shadow-xl sm:bottom-5 sm:inset-x-5"
         >
           <h2 id="tracking-preferences-heading" className="font-display text-2xl">
             {t("Préférences de suivi", "Tracking preferences")}
@@ -117,6 +124,6 @@ function AnalyticsPreferences({ settings }) {
           </form>
         </section>
       )}
-    </div>
+    </>
   );
 }
