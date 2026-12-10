@@ -18,16 +18,17 @@ export default function MobileCtaBar() {
           className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[3px] bg-primary text-[10.5px] font-medium uppercase tracking-[0.14em] text-primary-foreground"
         >
           <CalendarCheck className="h-4 w-4" strokeWidth={1.6} />
-          {t("Réserver une visite", "Book a viewing")}
+          {t("Réserver une visite", "Book a Visit")}
         </Link>
         <a
-          href={CONTACT.whatsappCall}
+          href={CONTACT.whatsapp}
           target="_blank"
           rel="noreferrer"
-          aria-label={t("Réserver un appel sur WhatsApp", "Book a call on WhatsApp")}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] border border-foreground text-foreground"
+          aria-label={t("Nous contacter", "Contact Us")}
+          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-[3px] border border-foreground text-[10.5px] font-medium uppercase tracking-[0.14em] text-foreground"
         >
           <MessageCircle className="h-4 w-4" strokeWidth={1.6} />
+          {t("Nous contacter", "Contact Us")}
         </a>
       </div>
     </div>
