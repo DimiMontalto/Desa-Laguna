@@ -81,6 +81,9 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <a href="/villa-owner" className={footerLink}>{t("Connexion propriétaire & partenaires", "Owner & Partners Access")}</a>
+              </li>
+              <li>
                 <a href={`mailto:${CONTACT.email}`} className={`${footerLink} [overflow-wrap:anywhere]`}>{CONTACT.email}</a>
               </li>
             </ul>
