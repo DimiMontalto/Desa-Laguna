@@ -136,7 +136,7 @@ export default function MasterPlanMap({ active, t, selected, hovered, onHover, o
   const opacityFor = (zone) => (active === "all" || active === zone ? 1 : 0.2);
 
   return (
-    <div className="overflow-x-auto">
+    <div className="min-w-0 max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="Interactive villa plan">
       <svg
         viewBox="0 0 1000 760"
         className="h-auto w-full min-w-[700px]"
