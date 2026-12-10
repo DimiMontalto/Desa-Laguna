@@ -7,7 +7,6 @@ import { useLang } from "@/lib/i18n";
 import {
   PHASE1_INITIAL_OCCUPANCY,
   PHASE1_RENTAL_VILLA_COUNT,
-  PHASE3_AVAILABLE_COUNT,
   PHASE3_BUILD_START,
   PHASE3_COUNT,
   PHASE3_OPTION_COUNT,
@@ -26,8 +25,8 @@ export default function BayHero() {
       sub: t("Hors mobilier et frais d’acquisition", "Excludes furnishing and acquisition costs"),
     },
     {
-      label: t("Villas disponibles · phase 3", "Available villas · Phase 3"),
-      value: String(PHASE3_AVAILABLE_COUNT),
+      label: t("Dernière phase · phase 3", "Final phase · Phase 3"),
+      value: t(`${PHASE3_COUNT} villas`, `${PHASE3_COUNT} Villas`),
       sub: t(
         `${PHASE3_OPTION_COUNT} sous option sur ${PHASE3_COUNT} villas`,
         `${PHASE3_OPTION_COUNT} of ${PHASE3_COUNT} villas under option`
