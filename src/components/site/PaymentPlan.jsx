@@ -42,13 +42,13 @@ export default function PaymentPlan() {
 
             <ol className="mt-10 border-t border-border">
               {payments.map((payment, index) => (
-                <li key={payment.label} className="flex items-center gap-5 border-b border-border py-4">
+                <li key={payment.label} className="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 border-b border-border py-4 sm:grid-cols-[1.5rem_minmax(0,1fr)_minmax(0,0.75fr)_3rem] sm:gap-x-4">
                   <span className="num w-6 text-[12px] text-muted-foreground">{index + 1}</span>
-                  <span className="flex-1 text-[14.5px]">{payment.label}</span>
-                  <span className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                  <span className="min-w-0 break-words text-[14.5px]">{payment.label}</span>
+                  <span className="col-start-2 row-start-2 min-w-0 break-words text-[10px] uppercase tracking-[0.1em] text-muted-foreground sm:col-start-3 sm:row-start-1 sm:text-right">
                     {payment.timing}
                   </span>
-                  <span className="num w-12 shrink-0 text-right text-[15px]">{Math.round(PAYMENT_SCHEDULE[index].share * 100)} %</span>
+                  <span className="num col-start-3 row-start-1 text-right text-[15px] sm:col-start-4">{Math.round(PAYMENT_SCHEDULE[index].share * 100)} %</span>
                 </li>
               ))}
             </ol>
@@ -62,7 +62,7 @@ export default function PaymentPlan() {
             </p>
           </div>
 
-          <div className="rounded-[12px] bg-foreground p-8 text-background sm:p-10">
+          <div className="min-w-0 rounded-[12px] bg-foreground p-5 text-background sm:p-10">
             <p className="text-[10px] uppercase tracking-[0.24em] text-primary-foreground">
               {t(`Chantier · environ ${BUILD_DURATION_MONTHS} mois`, `Construction · about ${BUILD_DURATION_MONTHS} months`)}
             </p>
@@ -75,10 +75,10 @@ export default function PaymentPlan() {
 
             <div className="mt-8 space-y-5">
               {timeline.map((item) => (
-                <div key={item.phase} className="flex items-baseline gap-4 border-t border-background/15 pt-4">
+                <div key={item.phase} className="flex items-baseline gap-2 border-t border-background/15 pt-4">
                   <span className="num text-[11px] text-primary-foreground">{item.phase}</span>
-                  <span className="flex-1 text-[14px] text-background">{item.label}</span>
-                  <span className="text-[10px] uppercase tracking-[0.16em] text-background/60">
+                  <span className="min-w-0 flex-1 break-words text-[14px] text-background">{item.label}</span>
+                  <span className="max-w-[40%] shrink-0 text-right text-[10px] uppercase tracking-[0.1em] text-background/60">
                     {item.months}
                   </span>
                 </div>
