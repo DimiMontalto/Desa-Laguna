@@ -7,6 +7,7 @@ import InvestmentCurrency from "@/components/site/InvestmentCurrency";
 import PaymentPlan from "@/components/site/PaymentPlan";
 import { createCurrencyView, currencyCode, normalizeMarket, preferredCurrency } from "@/lib/currency";
 import { getIndicativeRates } from "@/lib/exchange-rates";
+import { CONTACT } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
 import { DEFAULT_INPUTS } from "@/lib/roi";
 import { pageHead } from "@/lib/seo";
@@ -62,10 +63,14 @@ function InvestmentPage() {
             <IndicativePrice rates={rates} usd={DEFAULT_INPUTS.investment} currency={currencyView.currency} />
           </div>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link to="/investment" search={true} hash="simulateur" className="inline-flex min-h-11 items-center rounded-sm bg-bay-sand px-5 text-sm font-medium text-bay-lagoon hover:bg-white">
+            <Link to="/reserver" search={{ type: "visite" }} className="bay-btn bay-btn--coral">{t("Réserver une visite", "Book a Visit")}</Link>
+            <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="bay-btn bay-btn--ghost">{t("Nous contacter", "Contact Us")}</a>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-5">
+            <Link to="/investment" search={true} hash="simulateur" className="text-sm text-bay-sand underline underline-offset-4">
               {t("Simuler le rendement", "Calculate rental returns")}
             </Link>
-            <Link to="/brochure" className="inline-flex min-h-11 items-center rounded-sm border border-bay-sand/70 px-5 text-sm font-medium hover:bg-white/10">
+            <Link to="/brochure" className="text-sm text-bay-sand underline underline-offset-4">
               {t("Demander le dossier investisseur", "Request the investment brochure")}
             </Link>
           </div>
