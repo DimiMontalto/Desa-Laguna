@@ -51,7 +51,7 @@ export default function BayHero() {
   ];
 
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-92px)] flex-col overflow-hidden bg-bay-lagoon text-bay-sand">
+    <section className="relative isolate flex min-h-[calc(100svh-var(--site-header-height))] flex-col overflow-hidden bg-bay-lagoon text-bay-sand">
       <motion.div
         className="absolute inset-0"
         initial={reduce ? false : { scale: 1.08 }}
@@ -79,7 +79,7 @@ export default function BayHero() {
         className="absolute inset-0 bg-gradient-to-r from-bay-lagoon/70 via-bay-lagoon/10 to-transparent"
       />
 
-      <div className="relative mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-between gap-12 px-[4vw] pb-8 pt-8 sm:pb-10">
+      <div className="container-x relative flex flex-1 flex-col justify-between gap-8 sm:gap-12 pb-8 pt-8 sm:pb-10">
         <div className="flex items-start justify-between gap-6">
           <p className="bay-eyebrow text-bay-sand/85">Mushroom Bay · Nusa Lembongan</p>
         </div>
@@ -109,7 +109,7 @@ export default function BayHero() {
             )}
           </p>
 
-          <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Link to="/reserver" search={{ type: "visite" }} className="bay-btn bay-btn--coral">
               <CalendarCheck aria-hidden="true" className="h-4 w-4" strokeWidth={1.6} />
               {t("Réserver une visite", "Book a Visit")}
@@ -127,11 +127,11 @@ export default function BayHero() {
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-5 rounded-xl border border-bay-sand/15 bg-bay-lagoon/85 px-5 py-6 backdrop-blur-sm sm:gap-8 sm:px-8 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-3 rounded-xl border border-bay-sand/15 bg-bay-lagoon/85 px-3 py-5 backdrop-blur-sm sm:gap-8 sm:px-8 lg:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label}>
+            <div key={stat.label} className="min-w-0">
               <dt className="bay-coord text-bay-sand/60">{stat.label}</dt>
-              <dd className="mt-2 font-ui text-[clamp(1.45rem,2vw,1.9rem)] font-medium leading-tight text-bay-sand">
+              <dd className="mt-2 font-ui text-[clamp(1.1rem,2vw,1.9rem)] font-medium break-words leading-tight text-bay-sand">
                 {stat.value}
                 {stat.sub && (
                   <span className="mt-1.5 block font-ui text-[12.5px] font-normal leading-snug text-bay-sand/65">
