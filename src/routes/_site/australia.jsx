@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import IndicativePrice from "@/components/site/IndicativePrice";
 import { getIndicativeRates } from "@/lib/exchange-rates";
+import { CONTACT } from "@/lib/images";
 import { useLang } from "@/lib/i18n";
 import { IMG } from "@/lib/images";
 import { DEFAULT_INPUTS } from "@/lib/roi";
@@ -87,12 +88,12 @@ function AustraliaPage() {
           </dl>
 
           <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row">
-            <Link to="/brochure" className="bay-btn bay-btn--coral">
-              {t("Demander le dossier investisseur", "Request the investment brochure")}
+            <Link to="/reserver" search={{ type: "visite" }} className="bay-btn bay-btn--coral">
+              {t("Réserver une visite", "Book a Visit")}
             </Link>
-            <Link to="/reserver" search={{ type: "visite" }} className="bay-btn bay-btn--ghost">
-              {t("Réserver une visite privée", "Book a private viewing")}
-            </Link>
+            <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="bay-btn bay-btn--ghost">
+              {t("Nous contacter", "Contact Us")}
+            </a>
           </div>
         </div>
       </section>
