@@ -44,12 +44,12 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="container-x flex h-[102px] items-center justify-between gap-4 sm:h-[132px]">
-        <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <BrandLogo className="h-[76px] sm:h-[108px]" />
+      <div className="container-x flex h-[var(--site-header-height)] items-center justify-between gap-2 sm:gap-4">
+        <Link to="/" className="flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
+          <BrandLogo className="h-[60px] sm:h-[80px]" />
         </Link>
 
-        <nav className="hidden items-center gap-3 2xl:flex">
+        <nav className="hidden items-center gap-3 min-[1440px]:flex">
           {links.map((link) => (
             <Link
               key={`${link.to}-${link.hash || "top"}`}
@@ -64,7 +64,7 @@ export default function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {switcher}
           <Link
             to="/reserver"
@@ -73,13 +73,13 @@ export default function SiteHeader() {
           >
             {t("Réserver une visite", "Book a Visit")}
           </Link>
-          <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="hidden min-h-11 items-center whitespace-nowrap rounded-[3px] border border-foreground px-4 text-[11px] font-medium uppercase tracking-[0.12em] text-foreground transition-colors hover:bg-foreground hover:text-background 2xl:inline-flex">
+          <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="hidden min-h-11 items-center whitespace-nowrap rounded-[3px] border border-foreground px-4 text-[11px] font-medium uppercase tracking-[0.12em] text-foreground transition-colors hover:bg-foreground hover:text-background md:inline-flex">
             {t("Nous contacter", "Contact Us")}
           </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-border 2xl:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-border min-[1440px]:hidden"
             aria-label={open ? t("Fermer le menu", "Close menu") : t("Ouvrir le menu", "Open menu")}
             aria-expanded={open}
           >
@@ -89,8 +89,8 @@ export default function SiteHeader() {
       </div>
 
       {open && (
-        <div className="border-t border-border bg-background 2xl:hidden">
-          <nav className="container-x flex max-h-[calc(100dvh-140px)] flex-col overflow-y-auto py-2">
+        <div className="border-t border-border bg-background min-[1440px]:hidden">
+          <nav className="container-x flex max-h-[calc(100dvh-var(--site-header-height))] flex-col overflow-y-auto py-2">
             {links.map((link) => (
               <Link
                 key={`${link.to}-${link.hash || "top"}`}
