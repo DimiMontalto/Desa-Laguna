@@ -42,7 +42,7 @@ export default function BookingAside() {
               rel="noreferrer"
               className="text-primary-foreground underline underline-offset-4"
             >
-              WhatsApp
+              {t("Nous contacter", "Contact Us")}
             </a>
           </p>
         </div>
