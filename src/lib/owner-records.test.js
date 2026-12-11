@@ -21,3 +21,18 @@ test("missing configuration denies access; malformed configuration fails closed"
   assert.throws(()=>ownerRecordFor({id:"one",email:"one@example.test"},"[]"));
   assert.throws(()=>ownerRecordFor({id:"one",email:"one@example.test"},"{"));
 });
+
+test("construction data is scoped, progress is bounded and journal dates are actual calendar dates", () => {
+  const raw=JSON.stringify({"one@example.test":{active:true,userId:"one",villas:[{
+    workPackages:[{label:"Foundations",progress:0,milestones:[{label:"Concrete",plannedDate:"2027-03-15",actualDate:"2027-02-30",progress:120}]},{label:"Roof",progress:100}],
+    journal:[{date:"2026-12-10",post:"Foundations",information:"Inspection",photos:["https://example.test/photo.jpg","javascript:alert(1)"]},{date:"2026-12-11",post:"Design",information:"Approved"},{date:"2026-02-30",post:"Roof",information:"Invalid"},{plannedDate:"2027-03-15",post:"Pool",information:"Planned only"}],
+  }]}});
+  const villa=ownerRecordFor({id:"one",email:"one@example.test"},raw).villas[0];
+  assert.equal(villa.workPackages[0].progress,0);
+  assert.equal(villa.workPackages[1].progress,100);
+  assert.equal(villa.workPackages[0].milestones[0].progress,null);
+  assert.equal(villa.workPackages[0].milestones[0].actualDate,"");
+  assert.deepEqual(villa.journal.map(e=>e.date),["2026-12-11","2026-12-10"]);
+  assert.deepEqual(villa.journal[1].photos,["https://example.test/photo.jpg"]);
+  assert.equal(ownerRecordFor({id:"two",email:"one@example.test"},raw),null);
+});

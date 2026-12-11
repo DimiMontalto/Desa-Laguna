@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, Building2, CalendarDays, Handshake, LockKeyhole } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Building2, Handshake, LockKeyhole } from "lucide-react";
 import BrandLogo from "@/components/site/BrandLogo";
+import OwnerConstruction from "@/components/site/OwnerConstruction";
 import { getOwnerAccess } from "@/lib/owner-access";
 
 export const Route = createFileRoute("/_authed/villa-owner")({
@@ -70,13 +71,7 @@ function OwnerPage() {
                   <article key={i} className="min-w-0 rounded-lg border border-[#dcd2c0] p-4 sm:p-6">
                     <h3 className="flex flex-wrap items-center gap-2 font-heading text-2xl"><Building2 className="h-5 w-5"/>{villa.name || t("Villa", "Villa")}</h3>
                     <p className="mt-2 text-sm text-[#425d56]">{villa.stage || t("Étape à confirmer", "Stage to be confirmed")}{villa.updated ? " · " + villa.updated : ""}</p>
-                    <div className="mt-4 flex justify-between gap-2 text-sm"><span>{t("Avancement du chantier", "Construction progress")}</span><span>{villa.progress === null ? "—" : villa.progress + "%"}</span></div>
-                    {villa.progress !== null && <progress className="mt-2 h-2 w-full accent-[#104b42]" max="100" value={villa.progress} aria-label={t("Avancement du chantier", "Construction progress")}/>}
-                    <h4 className="mt-6 flex items-center gap-2 font-medium"><CalendarDays className="h-4 w-4"/>{t("Échéancier et paiements", "Payment schedule")}</h4>
-                    {!villa.payments.length && <p className="mt-3 text-sm text-[#425d56]">{t("Échéancier non renseigné.", "Payment schedule not provided.")}</p>}
-                    <div className="mt-3 divide-y divide-[#dcd2c0]">
-                      {villa.payments.map((payment, j) => <div key={j} className="grid gap-2 py-3 text-sm sm:grid-cols-2"><div><p className="font-medium break-words">{payment.label}</p><p className="text-xs text-[#425d56]">{payment.dueDate || t("Date à confirmer", "Date to be confirmed")} · {status[payment.status]}</p></div><div className="sm:text-right"><p>{t("Montant", "Amount")}: {fmt(payment.amount, villa.currency)}</p><p className="text-xs text-[#425d56]">{t("Versé", "Paid")}: {fmt(payment.paidAmount, villa.currency)}</p></div></div>)}
-                    </div>
+                    <OwnerConstruction villa={villa} t={t} fr={fr} fmt={fmt} status={status}/>
                   </article>
                 ))}
               </div>
