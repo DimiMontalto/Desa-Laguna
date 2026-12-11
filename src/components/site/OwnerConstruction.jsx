@@ -5,11 +5,11 @@ const muted = "text-[#425d56]";
 const cell = "px-3 py-3 align-top text-sm";
 function Progress({ value, label, t }) {
   const known = typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100;
-  return <div className="flex min-w-0 items-center gap-3">
-    <div className="min-w-12 flex-1">
+  return <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+    <div className="min-w-[2.5rem] flex-1">
       {known ? <progress max="100" value={value} aria-label={label} className="block h-2 w-full accent-[#104b42]"/> : <div className="h-2 rounded-full bg-[#e8e1d5]" aria-hidden="true"/>}
     </div>
-    <span className="shrink-0 text-right tabular-nums font-medium">{known ? Math.round(value * 10) / 10 + "%" : t("Non renseigné", "Not recorded")}</span>
+    <span className="max-w-full break-words text-right tabular-nums font-medium">{known ? Math.round(value * 10) / 10 + "%" : t("Non renseigné", "Not recorded")}</span>
   </div>;
 }
 
@@ -75,7 +75,7 @@ export default function OwnerConstruction({ villa, t, fr, fmt, status }) {
       <p className={"mt-1 text-xs " + muted}>{t("Événements réels enregistrés, avec leur date définitive.", "Recorded events with their actual, fixed date.")}</p>
       {!journal.length ? <p className={"mt-3 text-sm " + muted}>{t("Aucun événement enregistré.", "No events recorded.")}</p> : <div className={"mt-3 overflow-x-auto rounded-lg border " + border}>
         <table className="w-full min-w-[580px] text-left"><thead className="bg-[#e8e1d5] text-xs"><tr>{[t("Date","Date"),t("Poste","Work package"),t("Information","Information"),t("Photo","Photo")].map(h=><th key={h} scope="col" className="px-3 py-2">{h}</th>)}</tr></thead><tbody className={"divide-y " + border}>
-          {journal.map((e,i)=><tr key={i}><td className={cell+" whitespace-nowrap"}><time dateTime={e.date}>{dateLabel(e.date)}</time></td><td className={cell+" font-medium break-words"}>{e.post}</td><td className={cell+" whitespace-pre-wrap break-words"}>{e.information}</td><td className={cell}><div className="flex flex-wrap gap-2">{e.photos.length ? e.photos.map((url,j)=><a key={j} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2 whitespace-nowrap"><ImageIcon className="h-4 w-4"/>{t("Photo","Photo")} {j+1}</a>) : "—"}</div></td></tr>)}
+          {journal.map((e,i)=><tr key={i}><td className={cell+" whitespace-nowrap"}><time dateTime={e.date}>{dateLabel(e.date)}</time></td><td className={cell+" font-medium break-words"}>{e.post}</td><td className={cell+" whitespace-pre-wrap break-words"}>{e.information}</td><td className={cell}><div className="flex flex-wrap gap-2">{e.photos.length ? e.photos.map((url,j)=><a key={j} href={url} target="_blank" rel="noopener noreferrer" className="inline-flex flex-col items-start gap-1 text-xs underline underline-offset-2 whitespace-nowrap"><img src={url} alt={t("Photo du chantier","Construction photo")+" "+(j+1)} width="80" height="52" loading="lazy" referrerPolicy="no-referrer" className="h-[52px] w-20 rounded object-cover"/><span className="inline-flex items-center gap-1"><ImageIcon className="h-3 w-3"/>{t("Photo","Photo")} {j+1}</span></a>) : "—"}</div></td></tr>)}
         </tbody></table>
       </div>}
     </section>
